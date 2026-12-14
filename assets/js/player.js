@@ -15,6 +15,7 @@ let settingsIcon;
 let autoplayspeedContainer;
 let autoplay;
 let fullscreenButton;
+let isScrubbing = false;
 
 let videoTitle;
 let videoAuthor;
@@ -112,12 +113,10 @@ function createVideo() {
     
     video = document.createElement("video");
     video.setAttribute("src", trackPath);
-    video.setAttribute("width", "800");
     video.setAttribute("type", "video/mp4");
     container.appendChild(video);
 }
 
-// Carica un nuovo video nel player (usata da previousTrack/nextTrack e all'avvio)
 function videoPlayer(autostart, volumeValue, speedValue, autoplayValue) {
 
     video.setAttribute("src", trackPath);
@@ -138,7 +137,6 @@ function videoPlayer(autostart, volumeValue, speedValue, autoplayValue) {
 }
 
 function autoPlay() {
-    // Il checkbox si aggiorna già da solo al click, qui salviamo solo la preferenza
     localStorage.setItem("autoplayValue", autoplay.checked);
 }
 
@@ -214,21 +212,20 @@ function formatTime(x) {
     return videoTime;
 }
 
-function setTimeline() {
-    setVolume();
-    setSpeed(speedSlider.value);
-    video.currentTime = (timeline.value * video.duration) / 100;
-    initial_video.innerHTML = (video.currentTime < 0.01) ? "00:00" : formatTime(video.currentTime);
+function scrubTimeline() {
+    if (!isFinite(video.duration)) return;
+    isScrubbing = true;
+    initial_video.innerHTML = formatTime((timeline.value * video.duration) / 100);
+}
 
-    clearInterval(refreshSlider);
-    refreshSlider = setInterval(function () {
-        setVolume();
-        setSpeed(speedSlider.value);
-        duration_video.innerHTML = formatTime(video.duration);
-        initial_video.innerHTML = (video.currentTime < 0.01) ? "00:00" : formatTime(video.currentTime);
-        timeline.value = (video.currentTime * 100) / video.duration;
-        checkEndOfVideo();
-    }, 500);
+function setTimeline() {
+    if (!isFinite(video.duration)) {
+        isScrubbing = false;
+        return;
+    }
+    video.currentTime = (timeline.value * video.duration) / 100;
+    initial_video.innerHTML = formatTime(video.currentTime);
+    isScrubbing = false;
 }
 
 function checkEndOfVideo() {
@@ -254,13 +251,16 @@ function playpauseVideo() {
         video.play();
         playpause.removeChild(playpause.firstElementChild);
         playpause.appendChild(pauseIcon);
-        video.currentTime = (timeline.value * video.duration) / 100;
+        if (isFinite(video.duration)) {
+            video.currentTime = (timeline.value * video.duration) / 100;
+        }
 
         clearInterval(refreshTime);
         refreshTime = setInterval(function () {
             setVolume();
             setSpeed(speedSlider.value);
             duration_video.innerHTML = formatTime(video.duration);
+            if (isScrubbing || video.seeking) return;
             initial_video.innerHTML = (video.currentTime < 0.01) ? "00:00" : formatTime(video.currentTime);
             timeline.value = (video.currentTime * 100) / video.duration;
             checkEndOfVideo();
@@ -336,4 +336,3 @@ async function initPlayer() {
 }
 
 window.addEventListener("DOMContentLoaded", initPlayer);
-

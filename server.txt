@@ -1,0 +1,2 @@
+bundle exec jekyll build --watch
+npx http-server _site -p 4000 -c-1

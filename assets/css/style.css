@@ -1024,7 +1024,7 @@ header, .binary-signal-strip, .hero, .section {
     top: -70px;
 }
 .video_player {
-    width: auto;
+    width: 100vh;
     height: auto;
     border: none;
     text-align: center;
@@ -1032,10 +1032,16 @@ header, .binary-signal-strip, .hero, .section {
 }
 #video_container {
     position: relative;
-    width: 100%;
+    width: 100vh;
     height: auto;
     background-color: transparent;
     z-index: 2;
+}
+.video_container video{
+    display:block;
+    width:100%;
+    max-width:100%;
+    height:auto;
 }
 .video_functions {
     position: relative;
@@ -1552,7 +1558,6 @@ width:100%;
 }
 /* ================================
     INDICATORI PAGINA
-    perfettamente centrati tra frecce
     ================================ */
 .repo-pagination {
     justify-self:center;
@@ -1583,7 +1588,6 @@ width:100%;
 }
 /* ================================
     COUNTER
-    conservato ma nascosto
     ================================ */
 .repo-counter {
     display:none;
@@ -1687,8 +1691,8 @@ width:100%;
     width: 100%;
 }
 .form input, .form textarea {
-    outline: none !important;
-    box-shadow: none !important;
+    outline: none;
+    box-shadow: none;
     border-color: white;
     border-radius: 20px;
     resize: none;
@@ -1709,7 +1713,7 @@ width:100%;
       0 0 2px #fbcc4ad2,
       0 0 8px #fbcc4ac3,
       0 0 20px #fbcc4a7f;
-    color: white !important;
+    color: white;
     padding: 10px;
     border-radius: 20px;
     transition: 0.2s ease;
@@ -1759,7 +1763,7 @@ width:100%;
 .section.contatti div:nth-child(2)>div:nth-child(2) i {
     font-family: 'Doto', sans-serif;
     font-size: 50px;
-    color: white !important;
+    color: white;
     border: 5px solid;
     border-color: transparent;
     text-align: center;
@@ -1767,7 +1771,7 @@ width:100%;
     cursor: pointer;
 }
 .section.contatti div:nth-child(2)>div:nth-child(2) i:hover {
-    color: #FBCB4A !important;
+    color: #FBCB4A;
     border: 5px solid;
     border-color: #FBCB4A;
     border-radius: 20px;
@@ -1917,27 +1921,23 @@ footer a {
         padding-bottom: 30px;
     }
     .video_player_card {
-        top: 20% !important;
-        width: 97vw !important;
-        height: 35vh;
+        top: 20%;
+        width: 97vw;
+        height: 77vh;
     }
     .close-popup-btn {
-        top: 30px !important;
-        right: 15px !important;
+        top: 30px;
+        right: 15px;
         font-size: 34px;
     }
     .video_settings {
-        grid-template-columns: 15% 20% 20% auto auto !important;
+        grid-template-columns: 15% 20% 20% auto auto;
         grid-template-rows: auto;
         row-gap: 8px;
         font-size: 12px;
     }
     .video_container {
         width: 100px;
-    }
-    .video_player {
-        width: 100vw !important;
-        display: block;
     }
     .settings_container,
     .autoplay_speed_container {
@@ -2265,22 +2265,10 @@ footer a {
         padding-left: 35px;
     }
 }
-/* VIDEO PLAYER — ADATTAMENTO COMPLETO ALLO SCHERMO MOBILE */
-@media (max-width: 900px) {
-    .video_duration {
-        font-size: 12px;
-    }
-    .autoplay_speed_container {
-        width: 150px;
-        bottom: 140px;
-    }
-    .video_info {
-        padding-bottom: 10px;
-    }
-}
+
 /* FULLSCREEN — riempie tutto lo schermo e ruota in landscape */
 .video_player_card.fullscreen {
-    position: fixed !important;
+    position: fixed;
     inset: 0;
     top: 0;
     left: 0;
@@ -2304,6 +2292,19 @@ footer a {
     object-fit: contain;
     max-height: none;
 }
+/* VIDEO PLAYER — ADATTAMENTO COMPLETO ALLO SCHERMO MOBILE */
+@media (max-width: 900px) {
+    .video_duration {
+        font-size: 12px;
+    }
+    .autoplay_speed_container {
+        width: 150px;
+        bottom: 140px;
+    }
+    .video_info {
+        padding-bottom: 10px;
+    }
+}
 /* Su smartphone in verticale: ruota il player di 90° e lo fa
    coincidere con l'intero schermo, simulando il landscape */
 @media screen and (max-width: 900px) and (orientation: portrait) {
@@ -2312,41 +2313,43 @@ footer a {
         top: 0;
         left: 0;
         width: 100%;
-        z-index: -1;
+        display: none;
     }
     .fullscreen {
         background-color: black;
     }
     .video_player_card.fullscreen {
-        top: 0 !important;
-        left: 0 !important;
-        width: 100vh;
-        height: 100vw;
-        transform-origin: top left;
-        transform: rotate(90deg) translateY(-100%);
-        background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8));
-        z-index: 5 !important;
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        transform: none;
+        background: black;
+        z-index: 9999;
+    }
+    .video_player_card.fullscreen video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
     }
     .video_container {
         width: 100vh;
         height: 100vw;
-        background-color: black !important;
+        background-color: black;
     }
     .video_player_card.fullscreen .video_settings {
-        width: 100vh;
-        grid-template-columns: 8% 14% 14% auto auto auto !important;
-        grid-template-rows: auto;
-        z-index: 6 !important;
+        width: 100%;
     }
+    
     .video_player_card.fullscreen video {
-        position: absolute;
-        width: 100vh !important;
+        width: 100%;
+        height: 100%;
     }
     .video_info {
         position: absolute;
         width: 100%;
     }
     .video_functions.active {
-        top: -80px !important;
+        top: -80px;
     }
 }

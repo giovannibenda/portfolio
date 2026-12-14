@@ -24,7 +24,7 @@ function createArticle (track) {
                     <div id="video_container" class="video_container"></div>
                     <div id="video_functions" class="video_functions">
                         <div class="timeline">
-                            <input type="range" min="1" max="100" value="0" id="timeline" class="video_timeline" onclick="setTimeline()">
+                            <input type="range" min="0" max="100" step="0.1" value="0" id="timeline" class="video_timeline" oninput="scrubTimeline()" onchange="setTimeline()">
                         </div>
                         <div class="video_settings">
                             <button id="playpause_video" class="button_player" onclick="playpauseVideo()"></button>
