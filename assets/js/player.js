@@ -99,7 +99,6 @@ function setupPlayer() {
     createVideo();
     volumePreference();
     speedPreference();
-    autoplayPreference();
 }
 
 function createVideo() {
@@ -134,18 +133,6 @@ function videoPlayer(autostart, volumeValue, speedValue, autoplayValue) {
     if (autostart == 1) {
         playpauseVideo();
     }
-}
-
-function autoPlay() {
-    localStorage.setItem("autoplayValue", autoplay.checked);
-}
-
-function autoplayPreference() {
-    let autoplay_value = localStorage.getItem("autoplayValue");
-    if (autoplay_value === null) {
-        autoplay_value = "true";
-    }
-    autoplay.checked = (autoplay_value === "true");
 }
 
 function videoInfo() {
@@ -296,24 +283,29 @@ function toggleFullscreen() {
         videoPlayerFunctions.classList.remove("active");
         fullscreenButton.removeChild(fullscreenButton.firstElementChild);
         fullscreenButton.appendChild(document.createElement("i")).setAttribute("class", "bi bi-fullscreen");
-
+        if (document.fullscreenElement) {
+            document.exitFullscreen();
+        }
     } else {
         videoPlayerCard.classList.add("fullscreen");
         video.classList.add("fullscreen");
         videoPlayerFunctions.classList.add("active");
         fullscreenButton.removeChild(fullscreenButton.firstElementChild);
         fullscreenButton.appendChild(document.createElement("i")).setAttribute("class", "bi bi-fullscreen-exit");
+        videoPlayerCard.requestFullscreen(); 
     }
-    window.addEventListener("keydown", function(event) {
-        if (event.key === "Escape" && videoPlayerCard.classList.contains("fullscreen")) {
-            videoPlayerCard.classList.remove("fullscreen");
-            video.classList.remove("fullscreen");
-            videoPlayerFunctions.classList.remove("active");
-            fullscreenButton.removeChild(fullscreenButton.firstElementChild);
-            fullscreenButton.appendChild(document.createElement("i")).setAttribute("class", "bi bi-fullscreen");
-        }
-    })
 }
+
+document.addEventListener("fullscreenchange", function() {
+    if (!document.fullscreenElement && videoPlayerCard.classList.contains("fullscreen")) {
+        videoPlayerCard.classList.remove("fullscreen");
+        video.classList.remove("fullscreen");
+        videoPlayerFunctions.classList.remove("active");
+        fullscreenButton.removeChild(fullscreenButton.firstElementChild);
+        fullscreenButton.appendChild(document.createElement("i")).setAttribute("class", "bi bi-fullscreen");
+    }
+});
+
 
 function openPlayer() {
     createVideo();

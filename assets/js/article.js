@@ -18,8 +18,8 @@ function createArticle (track) {
         </div>
         <div id="video_card_description" class="video_card_description"></div>
         <div id="popup_video_overlay" class="popup_video_overlay">
-            <button class="close-popup-btn" onclick="closePlayer()">&times;</button>
             <div id="video_player_card" class="video_player_card">
+                <button class="close-popup-btn" onclick="closePlayer()">&times;</button>
                 <div class="video_player">
                     <div id="video_container" class="video_container"></div>
                     <div id="video_functions" class="video_functions">
@@ -47,12 +47,6 @@ function createArticle (track) {
                                             <div class="speed_slider">
                                                 <div>Speed</div>
                                                 <input type="range" min="0" max="5" value="2" id="speedSlider" class="speedSlider">
-                                            </div>
-                                        </div>
-                                        <div class="autoplay_box">
-                                            <div>
-                                                <div>Autoplay</div>
-                                                <input type="checkbox" value="on" checked="true" id="autoPlay" onclick="autoPlay()" class="autoplayBox">
                                             </div>
                                         </div>
                                     </div>
