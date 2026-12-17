@@ -8,59 +8,52 @@ body {
 header {
     position: fixed;
     top: 0;
-    width: 100%;
-    display:grid;
-    grid-template-columns: auto auto;
+    left: 28px;
+    right: 28px;
+    box-sizing: border-box;
+    display:flex;
+    justify-content: space-between;
     align-items: center;
-    border-radius: 20px;
+    border-radius: 15px;
     box-shadow:
       0 0 2px #0000000b,
       0 0 8px #00000016,
       0 0 20px #0000000e;
     background-color: #FFFFFF;
-    padding: 15px;
-    margin: 20px;
+    padding-left: 150px;
+    padding-right: 150px;
+    padding-top: 15px;
+    padding-bottom: 15px;
     font-weight: 600;
     z-index: 3;
 }
 .logo {
-    font-family:'Doto', sans-serif;
-    font-size:clamp(2rem,1.45vw,1.30rem);
-    font-weight:500;
-    letter-spacing:.4em;
+    font-family:'Helvetica', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing:.7em;
     text-decoration: none;
     color: #001391 !important;    
-    animation:flicker 5.5s infinite;
-    }
-    
-    @keyframes flicker{
-    0%,19%,22%,24%,55%,100%{
-        opacity:1;
-    }
-    
-    20%,23%,54%{
-        opacity:.28;
-    }
 }
 .logo div {
     width: fit-content;
-    padding-left: 10px;
-    padding-right: 10px;
     background-color: white;
 }
 #menu {
-    display: grid;
-    grid-template-columns: auto  auto  auto auto auto;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
 }
 #menu li {
     list-style-type: none;
 }
 #menu a {
     text-decoration: none;
-    font-family: 'Doto', sans-serif;
+    font-family: 'Helvetica', sans-serif;
+    font-weight: 500;
     color: #001391;
     padding: 10px;
-    border-radius: 20px;
+    border-radius: 0px;
     transition: 0.2s ease;
 }
 #menu a:hover {
@@ -71,7 +64,7 @@ header {
 li ul {
     display: none;
     position: absolute;
-    top: 50px;
+    width: max-content;
 }
 li:hover ul {
     display: grid;
@@ -81,7 +74,7 @@ li:hover ul {
     padding: 20px;
     padding-left: 0;
     background-color: #001391;
-    border-radius: 5px;
+    border-radius: 0px;
 }
 li:hover>a {
     background-color: #001391;
@@ -103,8 +96,8 @@ li:hover>a {
     header {
         position: fixed;
         top: 0;
-        left: 0;
-        width: 100%;
+        left: 20px;
+        right: 20px;
         display:grid;
         grid-template-columns: auto auto;
         align-items: center;
@@ -294,7 +287,7 @@ header, .binary-signal-strip, .hero, .section {
     grid-template-columns: 60% 35%;
     justify-content: space-between;
     background-color: #FFFFFF;
-    border-radius: 30px;
+    border-radius: 15px;
     padding-left: 150px;
     padding-right: 150px;
     padding-top: 50px;
@@ -1639,22 +1632,35 @@ width:100%;
 footer {
     display: grid;
     grid-template-columns: auto auto;
+    background-color: #001391;
     color: #1F92BC;
-    padding: 10px;
-    padding-top: 0;
+    font-family: "Helvetica", serif;
+    padding-left: 150px;
+    padding-right: 150px;
+    padding-top: 15px;
+    padding-bottom: 30px;
+    border-radius: 15px;
     justify-content: space-between;
     align-items: center;
-    font-weight: 600;
+    font-weight: 400;
+}
+footer div:nth-child(1) {
+    display: grid;
+    grid-template-columns: auto;
+    gap: 10px;
+}
+footer h1 {
+    color: #FFFFFF;
 }
 footer p {
-    font-family: 'Doto', sans-serif;
-    color: #1F92BC;
+    color: #53A9EF;
     font-size: 1rem;
 }
 footer a {
     text-decoration: none;
-    font-family: 'Doto', sans-serif;
-    color: #1F92BC;
+    font-family: 'Helvetica', sans-serif;
+    color: white;
+    font-weight: 300;
 }
 /* MOBILE */
 .menu-toggle {
@@ -2106,3 +2112,4 @@ footer a {
         padding-bottom: 0;
     }
 }
+  
