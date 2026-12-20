@@ -90,26 +90,22 @@ title: Giovanni Benda - Portfolio
 
 <div id="profilo" class="profile">
   <div>
-    <div class="category2">Profilo</div>
+    <div class="category2">Formazione</div>
     <div class="title2">Codice funzionale e interfacce curate</div>
     <p class="description2">Sviluppo <span style="font-weight: 600;">web app full-stack con React, JavaScript, HTML5 e CSS3</span> nel frontend utilizzando <span style="font-weight: 600;">Python, Django e SQL</span> nel backend, con esperienza in <span style="font-weight: 600;">Node.js, Express e MongoDB.</span> In parallelo, progetto sistemi di <span style="font-weight: 600;">elaborazione del segnale</span> per ambienti audiovisivi interattivi con <span style="font-weight: 600;">JUCE, SuperCollider, Csound e Max/MSP.</span></p>
     <p class="description2">Formazione: <span style="font-weight: 600;">CS50x e CS50W di Harvard University e Laurea triennale e biennale in Musica Elettronica al Conservatorio di Milano.</span> Costruisco progetti leggibili, modulari e tecnicamente solidi, <span style="font-weight: 600;">senza rinunciare alla ricerca estetica.</span></p>
-  </div>
-  <div>
-    <img src="assets/images/profile2.jpg" alt="profile2">
     <div class="buttons">
       <a href="web-development.html" class="button3">Web App →</a>
       <a href="computer-music.html" class="button4">Computer Music →</a>
     </div>
   </div>
+  <div>
+    <img src="assets/images/profile2.jpg" alt="profile2">
+  </div>
 </div>
 
 <div id="repository" class="section repository">
-  <div>
-    <div class="category">03 / Code Repository</div>
-    <h2>REPOSITORY E CODICE SORGENTE</h2>
-    <p>Codice sorgente di applicazioni web, progetti CS50W e sperimentazioni in computer music, creative coding e sistemi interattivi.</p>
-  </div>
+  <div class="title3">Repository e codice sorgente</div>
   <div>
     <section id="repositories" class="repositories-section">
       <div class="repo-carousel">
@@ -117,45 +113,22 @@ title: Giovanni Benda - Portfolio
           <div id="repoTrack" class="repo-track"></div>
         </div>
         <div class="repo-carousel-controls">
-          <button
-            id="repoPrev"
-            class="repo-nav"
-            type="button"
-            aria-label="Pagina precedente"
-          >
-            ←
-          </button>
-          <div
-            id="repoPagination"
-            class="repo-pagination"
-            aria-label="Paginazione repository"
-          ></div>
-          <button
-            id="repoNext"
-            class="repo-nav"
-            type="button"
-            aria-label="Pagina successiva"
-          >
-            →
-          </button>
+          <button id="repoPrev" class="repo-nav" type="button" aria-label="Pagina precedente">←</button>
+          <div id="repoPagination" class="repo-pagination" aria-label="Paginazione repository"></div>
+          <button id="repoNext" class="repo-nav" type="button" aria-label="Pagina successiva">→</button>
         </div>
-        <!-- Lo manteniamo disponibile per usi futuri -->
         <div id="repoCounter" class="repo-counter" aria-hidden="true"></div>
         <div id="repoError" class="repo-error"></div>
       </div>
     </section>
-  </div>
-  <div>
-    <a href="https://github.com/giovannibenda">VEDI IL PROFILO GITHUB COMPLETO &#8599;</a>
   </div>
 </div>
 
 <div id="contatti" class="section contatti">
   <div>
     <div>
-      <div class="category">04 / Contatti</div>
-      <h2>CONTATTI</h2>
-      <p>Per qualsiasi richiesta o collaborazione, puoi contattarmi tramite email o seguirmi sui social media:</p>
+      <div class="title">Contatti</div>
+      <div class="description">Per qualsiasi richiesta o collaborazione, <span style="font-weight: 600;">puoi contattarmi tramite email e seguirmi sui social media</span></div>
     </div>
     <div>
       <form action="https://formspree.io/f/moeabpod" method="POST" class="form">
@@ -167,20 +140,20 @@ title: Giovanni Benda - Portfolio
           <div>Messaggio</div>
           <textarea rows="6" maxlength="300" name="message" placeholder="write your message" required></textarea>
         </label>
-        <button type="submit">Invia</button>
+        <div>
+          <button class="button" type="submit">Invia</button>
+          <div>
+            <i class="bi bi-github"><a href=""></a></i>
+            <i class="bi bi-youtube"><a href=""></a></i>
+            <i class="bi bi-linkedin"><a href=""></a></i>
+            <i class="bi bi-envelope"><a href=""></a></i>
+          </div>
+        </div>
       </form>  
     </div>
   </div>
   <div>
-    <div>
-      <img src="assets/images/foto_profilo.JPG" alt="foto profilo">
-    </div>
-    <div>
-      <i class="bi bi-github"><a href=""></a></i>
-      <i class="bi bi-youtube"><a href=""></a></i>
-      <i class="bi bi-linkedin"><a href=""></a></i>
-      <i class="bi bi-envelope"><a href=""></a></i>
-    </div>
+    <img src="assets/images/foto_profilo.JPG" alt="foto profilo">    
   </div>
 </div>
 

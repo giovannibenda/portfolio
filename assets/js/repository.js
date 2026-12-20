@@ -177,23 +177,6 @@
       row.rel =
         "noopener noreferrer";
   
-  
-      /*
-        Numero
-      */
-  
-      const index =
-        document.createElement("span");
-  
-      index.className =
-        "repo-index";
-  
-      index.textContent =
-        String(
-          absoluteIndex + 1
-        ).padStart(2,"0");
-  
-  
       /*
         Nome
       */
@@ -251,7 +234,6 @@
   
   
       row.append(
-        index,
         name,
         language,
         description,

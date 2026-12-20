@@ -12,6 +12,7 @@ header {
     right: 28px;
     box-sizing: border-box;
     display:flex;
+    height: 90px;
     justify-content: space-between;
     align-items: center;
     border-radius: 15px;
@@ -20,8 +21,8 @@ header {
       0 0 8px #00000016,
       0 0 20px #0000000e;
     background-color: #FFFFFF;
-    padding-left: 140px;
-    padding-right: 140px;
+    padding-left: 30px;
+    padding-right: 30px;
     padding-top: 15px;
     padding-bottom: 15px;
     font-weight: 600;
@@ -101,7 +102,7 @@ li:hover ul {
         z-index: 3;
     }
     .logo {
-        font-family:'Doto', sans-serif;
+        font-family:'Michroma', sans-serif;
         font-size:clamp(2rem,1.45vw,1.30rem);
         font-weight:500;
         letter-spacing:.4em;
@@ -138,7 +139,8 @@ li:hover ul {
     }
     #menu a {
         text-decoration: none;
-        font-family: 'Doto', sans-serif;
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
         color: #001391;
         padding: 10px;
         border-radius: 20px;
@@ -205,9 +207,10 @@ li:hover ul {
     width: 100%;
     margin: 0;
     padding: 100px;
-    font-family: "Doto", monospace;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
     font-size: 1.2rem;
-    font-weight: 900;
+    font-weight: 400;
     line-height: 1;
     letter-spacing: .08em;
     color: #252B5C;
@@ -227,12 +230,10 @@ li:hover ul {
 }
 .binary-label,
 .binary-status {
-    font-family:"IBM Plex Mono",monospace;
-    font-size:2rem;
-    font-weight:700;
-    line-height:1;
-    letter-spacing:.08em;
-    text-transform:uppercase;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-size:1.2rem;
+    font-weight:500;
 }
 .binary-status {
     animation: flashing 1.5s infinite;
@@ -288,15 +289,14 @@ li:hover ul {
 .hero {
     display: grid;
     grid-template-columns: 50% 50%;
-    gap: 15px;
     justify-content: space-between;
     background-color: #FFFFFF;
     border-radius: 15px;
-    padding-left: 140px;
-    padding-right: 140px;
+    padding-left: 30px;
+    padding-right: 30px;
     padding-top: 50px;
     padding-bottom: 50px;
-    margin-top: 80px;
+    margin-top: 100px;
     margin-bottom: 0;
 }
 .title, .title2, .title3 {
@@ -365,6 +365,7 @@ li:hover ul {
     transition: background-size .7s ease;
 }
 .hero_terminal_container {
+    width: 100%;
     display: grid;
     grid-template-columns: auto;
     grid-template-rows: auto auto;
@@ -491,8 +492,8 @@ li:hover ul {
 .section.progetti {
     display: grid;
     grid-template-columns: 100%;
-    margin-left: 140px;
-    margin-right: 140px;
+    margin-left: 30px;
+    margin-right: 30px;
 }
 .cards {
     width: fit-content;
@@ -528,9 +529,6 @@ li:hover ul {
     font-size: 0.95rem;
     text-align: left;
 }
-.card a:nth-child(3) {
-    padding-top: 50px;
-}
 .card a:nth-child(3)>div:nth-child(1) {
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
@@ -561,8 +559,8 @@ li:hover ul {
     gap: 15px;
     justify-content: space-between;
     border-radius: 15px;
-    margin-left: 140px;
-    margin-right: 140px;
+    margin-left: 30px;
+    margin-right: 30px;
     margin-top: 50px;
     padding: 25px;
 }
@@ -626,75 +624,26 @@ li:hover ul {
 }
 .section.repository {
     display: grid;
-    grid-template-columns: 100%;
-    gap: 20px;
-    justify-content: left;
+    grid-template-columns: 100%; 
+    margin-left: 30px;
+    margin-right: 30px;
+}
+.section.repository div:nth-child(2) {
+    background-color: #FFFFFF;
+    border-radius: 15px;
 }
 .web-development, .computer-music, .interactive-media {
     margin-top: 80px;
 }
-.section.repository div:nth-child(1)>p {
-    border-bottom: 2px solid #15C0E4;
-}
-.section.repository div:nth-child(1)>p {
-    font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
-    font-size: 1.1rem;
-    font-weight: 600;
-    line-height: 1.55;
-    color: white;
-}
-.section.repository div:nth-child(3)>a, .section.contatti div:nth-child(2) button {
-    text-decoration: none;
-    font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
-    color: #FBCB4A;
-    background-color: transparent;
-    text-shadow:
-        0 0 2px #FBCB4A,
-        0 0 6px #fbcc4aca;
-    transition:
-        transform .2s ease,
-        box-shadow .2s ease,
-        text-shadow .2s ease;
-}
-.section.repository div:nth-child(3)>a:hover, .section.contatti div:nth-child(2) button:hover {
-    cursor: pointer;
-    background-color: transparent;
-    transform:scale(1.04);
-    text-shadow:
-      0 0 2px #FBCB4A,
-      0 0 6px #fbcc4ada,
-      0 0 14px #fbcc4ac3;
-    box-shadow:
-      0 0 2px #FBCB4A,
-      0 0 7px #fbcc4aec,
-      0 0 16px #fbcc4acd,
-      0 0 30px #fbcc4a92;
-    animation: github-neon-flicker 1.8s infinite;
-  }
-@keyframes github-neon-flicker{
-    0%,18%,22%,25%,53%,57%,100%{
-        opacity:1;
-    }
-
-    20%,24%{
-        opacity:.72;
-    }
-
-    55%{
-        opacity:.88;
-    }
-}
 /* CAROUSEL */
 .repositories-section {
     width:100%;
+    padding: 30px;
 }
 .repo-carousel {
     position: relative;
     width:100%;
     min-height: 380px;
-    background:#ffffff36;
     border:0;
     box-sizing:border-box;
 }
@@ -711,38 +660,30 @@ width:100%;
 .repo-row {
     display:grid;
     grid-template-columns:
-        56px
-        minmax(150px, 1.1fr)
-        minmax(90px, .65fr)
-        minmax(220px, 2fr)
+        minmax(100px, 1.1fr)
+        minmax(100px, 1.1fr)
+        minmax(200px, 2fr)
         28px;
     align-items:center;
     gap:18px;
     width:100%;
     padding:15px 18px;
     box-sizing:border-box;
-    background:#ffffffd2;
+    background: #FFFFFF;
     border-bottom:1px solid rgba(1,33,105,.15);
-    color:#012169;
+    color: #1A1391;
     text-decoration:none;
-    transition:
-        background-color .18s ease,
-        color .18s ease;
-    }
-.repo-index{
-    font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
-    font-size:.95rem;
-    font-weight:900;
-    color: #15C0E4;
-    text-shadow:none;
+    background-image: linear-gradient(to right, #001391, #001391);
+    background-size: 0% 100%;
+    background-position: left;
+    background-repeat: no-repeat;
 }
 .repo-name{
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
-    font-size:1rem;
-    font-weight:700;
-    color: #15C0E4;
+    font-size: 0.95rem;
+    font-weight:500;
+    color:  #252B5C;
     overflow:hidden;
     white-space:nowrap;
     text-overflow:ellipsis;
@@ -754,10 +695,10 @@ width:100%;
     display:inline-flex;
     align-items:center;
     padding:4px 8px;
-    font-size: 1rem;
-    font-weight:700;
-    color: #ED8833;
-    border:1px solid #ED8833;
+    font-size: 0.95rem;
+    font-weight:300;
+    color: #252B5C;
+    border:1px solid #252B5C;
     background:transparent;
     white-space:nowrap;
 }
@@ -765,10 +706,10 @@ width:100%;
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
     min-width:0;
-    font-size: 1rem;
-    font-weight: 900;
+    font-size: 0.95rem;
+    font-weight: 500;
     line-height:1.45;
-    color: #15C0E4;
+    color: #252B5C;
     margin-left:-8px;
     overflow:hidden;
     white-space:nowrap;
@@ -778,14 +719,15 @@ width:100%;
     justify-self:end;
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
-    font-weight: 900;
+    font-weight: 400;
     font-size:1.05rem;
-    color:#FBCB4A;
+    color:  #252B5C;
     transition:transform .18s ease;
 }
 .repo-row:hover,
 .repo-row:focus-visible {
-    background: #fec322;
+    background-size: 100% 100%;
+    transition: background-size 2s ease;
     outline:0;
 }
 .repo-row:hover .repo-index,
@@ -825,28 +767,45 @@ width:100%;
     align-items:center;
     justify-content:center;
     padding:0;
-    border:1px solid #F945D1;
-    background:#fff;
-    color:#F945D1 !important;
-    font-family:"IBM Plex Mono",monospace;
+    background: #1A1391;
+    color: #FFFFFF;
+    border: none;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
     font-size:1.1rem;
-    font-weight:900;
+    font-weight:400;
+    border-radius: 10px;
     cursor:pointer;
-    transition:
-        background-color .18s ease,
-        color .18s ease;
+    transition: background-color .18s ease, color .18s ease;
 }
 #repoPrev {
     justify-self:start;
+    background-image: linear-gradient(to left, #FFFFFF, #FFFFFF);
+    background-size: 0% 100%;
+    background-position: left;
+    background-repeat: no-repeat;
+    transition: background-size .7s ease;
+}
+#repoPrev:hover {
+    background-size: 100% 100%;
+    transition: background-size .7s ease;
 }
 #repoNext {
+    background-image: linear-gradient(to right, #FFFFFF, #FFFFFF);
+    background-size: 0% 100%;
+    background-position: right;
+    background-repeat: no-repeat;
+    transition: background-size .7s ease;
     justify-self:end;
+}
+#repoNext:hover {
+    background-size: 100% 100%;
+    transition: background-size .7s ease;
 }
 .repo-nav:hover,
 .repo-nav:focus-visible {
-    background:#F945D1 !important;
-    color:#fff !important;
-    outline:0;
+    background: #FFFFFF;
+    color: #1A1391;
 }
 .repo-nav:disabled {
     opacity:.25;
@@ -862,19 +821,16 @@ width:100%;
 .repo-dot {
     width:22px;
     height:5px;
-    padding:0;
-    border:0;
-    background:#F945D1;
+    background: #85C8FF;
+    border: none;
     cursor:pointer;
-    transition:
-        background-color .18s ease,
-        transform .18s ease;
+    transition: background-color .18s ease, transform .18s ease;
 }
 .repo-dot.active {
-    background:#F945D1;
+    background: #1A1391;
 }
 .repo-dot:hover {
-    background:#F945D1;
+    background: #85C8FF;
 }
 /* COUNTER */
 .repo-counter {
@@ -884,7 +840,8 @@ width:100%;
 .repo-error {
     display:none;
     padding:16px;
-    font-family:"IBM Plex Mono",monospace;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
     font-size:.8rem;
     color:#e85d4b;
 }
@@ -928,144 +885,99 @@ width:100%;
 }
 .section.contatti {
     display: grid;
-    grid-template-columns: 60% 40%;
-    justify-content: left;
-    padding: 50px;
-    gap: 50px;
-    background-color: #1F92BC;
-    color: white;
-}
-.section.contatti div:nth-child(1)>div:nth-child(1)>p {
-    font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
-    font-size: 1.1rem;
-    font-weight: 600;
-    line-height: 1.55;
-    color: white;
-    margin-bottom: 50px;
-}
-.section.contatti div:nth-child(2)>div:nth-child(1) {
-    display: flex;
-    flex-direction: column;
-    max-width: 300px;
-    align-items: flex-start;
-    justify-content: flex-end;
-    gap: 15px;
+    grid-template-columns: 50% 50%;
+    gap: 30px;
+    justify-content: space-between;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border-radius: 15px;
 }
 .form {
     display: flex;
     flex-direction: column;
     gap: 50px;
-    padding-right: 50px;
 }
 .form label>div {
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
-    font-weight: 900;
-    font-size: 1.4rem;
+    font-weight: 500;
+    font-size: 0.95rem;
     margin-bottom: 30px;
-    color: #FBCB4A;
+    color: #252B5C;
 }
 .form input, .form textarea {
+    width: 100%;
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
-    font-size: 1.2rem;
-    font-weight: 900;
-    color: #1F92BC;
-    border: 5px solid #0092BC;
-    padding: 10px;
-    transition: 0.2s ease;
-    width: 100%;
-}
-.form input, .form textarea {
+    font-size: 0.9rem;
+    font-weight: 100;
+    color: #252B5C;
     outline: none;
     box-shadow: none;
-    border-color: white;
+    border: 1px solid #252B5C;
     border-radius: 20px;
+    padding: 10px;
+    transition: 0.2s ease;
     resize: none;
-    background-color: #ffffffd2;
 }
 .form input::placeholder, .form textarea::placeholder {
-    color: #1F92BC;
+    color: #252B5C;
 }
 .form input:focus, .form textarea:focus {
-    border-color: #FBCB4A;
+    border-color: #1A1391;
 }
 .form button {
-    font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
-    font-size: 1.2rem;
-    background-color: transparent;
-    border: 5px solid #FBCB4A;
-    box-shadow:
-      0 0 2px #fbcc4ad2,
-      0 0 8px #fbcc4ac3,
-      0 0 20px #fbcc4a7f;
-    color: white;
-    padding: 10px;
-    border-radius: 20px;
-    transition: 0.2s ease;
-    width: 200px;
-    height: 50px;
+    width: 150px;
+    color: #FFFFFF;
+    background-color: #0C6DFF;
+    background-image: linear-gradient(to right, #0d56c4, #0d56c4);
+    background-size: 0% 100%;
+    background-position: left;
+    background-repeat: no-repeat;
+    transition: background-size .2s ease;
+    border: none;
+    border-radius: 10px;
     cursor: pointer;
 }
 .form button:hover {
-    color: white;
-    background-color: transparent;
-    border-radius: 20px;
-    border: 5px solid white;
-    transition: 0.2s ease;
+    color: rgb(240, 240, 240);
+    background-size: 100% 100%;
+    transition: background-size .7s ease;
 }
-.section.contatti div:nth-child(1) {
+.section.contatti div:nth-child(1)>div:nth-child(2)>form>div:nth-child(3) {
     display: grid;
-    grid-template-columns: 100%;
-    grid-template-rows: auto auto;
-}
-.section.contatti div:nth-child(1)>div:nth-child(2) {
     width: 100%;
-    height: auto;
+    grid-template-columns: auto auto;
 }
-.section.contatti div:nth-child(2) {
-    display: grid;
-    grid-template-columns: 100%;
-    grid-template-rows: 60% 40%;
-    padding-right: 50px;
-}
-.section.contatti div:nth-child(2)>div:nth-child(1) {
-    width: 100%;
-    height: 100%;
-}
-.section.contatti div:nth-child(2)>div:nth-child(1)>img {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-    display: block;
-    border-radius: 50%;
-}
-.section.contatti div:nth-child(2)>div:nth-child(2) {
+.section.contatti div:nth-child(1)>div:nth-child(2)>form>div:nth-child(3)>div:nth-child(2) {
     display: grid;
     width: 100%;
     grid-template-columns: auto auto auto auto;
-    align-items: end;
 }
-.section.contatti div:nth-child(2)>div:nth-child(2) i {
+.section.contatti div:nth-child(1)>div:nth-child(2)>form>div:nth-child(3)>div:nth-child(2) i {
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
     font-size: 50px;
-    color: white;
+    color: #1E2458;
     border: 5px solid;
     border-color: transparent;
     text-align: center;
     transition: 0.2s ease;
     cursor: pointer;
 }
-.section.contatti div:nth-child(2)>div:nth-child(2) i:hover {
+.section.contatti div:nth-child(1)>div:nth-child(4) i:hover {
     color: #FBCB4A;
     border: 5px solid;
     border-color: #FBCB4A;
     border-radius: 20px;
     transition: 0.2s ease;
     cursor: pointer;
+}
+.section.contatti div:nth-child(2)>img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 20px;
 }
 footer {
     display: grid;
@@ -1074,8 +986,8 @@ footer {
     color: #1F92BC;
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
-    padding-left: 150px;
-    padding-right: 150px;
+    padding-left: 30px;
+    padding-right: 30px;
     padding-top: 15px;
     padding-bottom: 30px;
     border-radius: 15px;
