@@ -1025,12 +1025,16 @@ footer a {
 .logo.logo2 {
     color: #FFFFFF !important;
 }
-.article-section {
-    margin-top: 80px;
+.article {
+    margin-top: 100px;
+    padding: 30px;
+    border-radius: 15px;
+    color: #252B5C; 
+    background-color: #FFFFFF;
 }
 .article_cards {
     display: grid;
-    grid-template-columns: 2fr 2fr 2fr;
+    grid-template-columns: 2fr 2fr;
     gap: 20px;
     justify-content: space-around;
 }
@@ -1042,7 +1046,7 @@ footer a {
     display: grid;
     grid-template-columns: auto;
     border: 5px solid transparent;
-    border-radius: 5px;
+    border-radius: 15px;
     transition: transform .25s ease;
     transform-origin: center;
     cursor: pointer;
@@ -1079,11 +1083,9 @@ footer a {
     grid-template-columns: auto;
     grid-template-rows: auto auto;
     gap: 10px;
-    color: white;
-    background-color: transparent;
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
-    font-size: 1.8rem;
+    font-size: 1rem;
     justify-content: left;
     padding: 20px;
 }
@@ -1091,20 +1093,18 @@ footer a {
     display: grid;
     grid-template-columns: 60% auto;
     gap: 50px;
-    margin-bottom: 50px;
+    margin-bottom: 50px; 
 }
 .article_title {
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
     font-size: 4rem;
-    color: white;
     margin-top: 10px;
 }
 .article_author {
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
     font-size: 2rem;
-    color: white;
     margin-top: 5px;
 }
 .video_cards {
@@ -1185,7 +1185,6 @@ footer a {
     grid-template-rows: auto auto auto;
     gap: 10px;
     text-align: left;
-    color: white;
     background-color: transparent;
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
@@ -1199,14 +1198,12 @@ footer a {
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
     font-size: 1.5rem;
-    color: white;
     margin-top: 10px;
 }
 .video_card_author {
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
     font-size: 1rem;
-    color: white;
     margin-top: 5px;
 }
 .video_card_description {
@@ -1216,7 +1213,6 @@ footer a {
     grid-template-columns: auto;
     gap: 50px;
     font-size: 1.2rem;
-    color: white;
     padding-bottom: 50px;
     justify-items: right;
 }

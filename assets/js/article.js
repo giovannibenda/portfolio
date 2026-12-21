@@ -1,7 +1,4 @@
 function createArticle (track) {
-    let category = localStorage.getItem("selectedCategory");
-    let categoryTitle = document.getElementById("category");
-    categoryTitle.innerHTML = "LAVORO / " + category.charAt(0).toUpperCase() + category.slice(1) + " / " + track.title;
     let article = document.getElementById("article");
     article.innerHTML = `
         <div class="article_grid">
@@ -12,11 +9,17 @@ function createArticle (track) {
                 </div>
             </div>
             <div class="video_card_info">
-                <div class="article_title">${track.title}</div>
-                <div class="article_author">di ${track.author}</div>
+                <div class="category"></div>
+                <script>
+                    let category = localStorage.getItem("selectedCategory");
+                    let categoryTitle = document.getElementById("category");
+                    categoryTitle.innerHTML = "Lavori / " + category.charAt(0).toUpperCase() + category.slice(1) + " / " + track.title;
+                </script>
+                <div class="title">${track.title}</div>
+                <div class="description">di ${track.author}</div>
             </div>
         </div>
-        <div id="video_card_description" class="video_card_description"></div>
+        <div id="video_card_description" class="description"></div>
         <div id="popup_video_overlay" class="popup_video_overlay">
             <div id="video_player_card" class="video_player_card">
                 <button class="close-popup-btn" onclick="closePlayer()">&times;</button>
@@ -64,6 +67,7 @@ function createArticle (track) {
             </div>
         </div>
     `;
+    
 }
 
 async function initArticle() { 
@@ -82,7 +86,6 @@ async function initArticle() {
     
     if (haImmagini) { 
         
-        // 1. Primo paragrafo iniziale (senza immagini)
         let indicePunto = testoCompleto.indexOf('.', limite);
         if (indicePunto === -1 || testoCompleto.length <= limite) {
             indicePunto = testoCompleto.length; 
@@ -97,13 +100,10 @@ async function initArticle() {
             articleContainer.appendChild(articleSection1);
         }
 
-        // Testo rimanente da distribuire
         let testoRimanente = testoCompleto.substring(indicePunto).trim();
 
-        // 2. Ciclo su TUTTE le immagini disponibili
         for (let i = 0; i < track.graphic.length; i++) { 
             
-            // --- PARTE A: CREAZIONE DEL CONTAINER GRAFICO ---
             let articleSubContainer = document.createElement("div");
             articleSubContainer.className = "graphic_container";
             
@@ -112,7 +112,6 @@ async function initArticle() {
 
             let testoParagrafo = '';
 
-            // Estraiamo il testo da affiancare all'immagine corrente
             if (testoRimanente.length > 0) {
                 let prossimoPunto = testoRimanente.indexOf('.', limite);
                 if (prossimoPunto === -1 || testoRimanente.length <= limite) {
@@ -131,7 +130,6 @@ async function initArticle() {
                 nuovaSezione.textContent = testoParagrafo; 
             }
 
-            // Alternanza del layout affiancato
             if (i % 2 === 0) {
                 if (nuovaSezione) articleSubContainer.appendChild(nuovaSezione);
                 articleSubContainer.appendChild(articleGraphic); 
@@ -140,12 +138,8 @@ async function initArticle() {
                 if (nuovaSezione) articleSubContainer.appendChild(nuovaSezione);
             }
             
-            // Appendiamo il blocco grafico al container principale
             articleContainer.appendChild(articleSubContainer);
 
-
-            // --- PARTE B: CREAZIONE DEL PARAGRAFO SEPARATORE DI SOLO TESTO (A TUTTA LARGHEZZA) ---
-            // Estraiamo subito il blocco successivo di testo per metterlo sotto il container appena creato
             if (testoRimanente.length > 0) {
                 let puntoSeparatore = testoRimanente.indexOf('.', limite);
                 if (puntoSeparatore === -1 || testoRimanente.length <= limite) {
@@ -159,14 +153,13 @@ async function initArticle() {
 
                 if (testoSeparatore.length > 0) {
                     let sezioneSeparata = document.createElement("div");
-                    sezioneSeparata.className = "article_text_block"; // Assegna questa classe per gestirla in CSS (width: 100%)
+                    sezioneSeparata.className = "article_text_block"; 
                     sezioneSeparata.textContent = testoSeparatore;
                     articleContainer.appendChild(sezioneSeparata);
                 }
             }
         } 
 
-        // 3. GESTIONE DEL TESTO IN ECCESSO (Se avanza testo dopo aver finito tutte le immagini)
         while (testoRimanente.length > 0) {
             let puntoFinale = testoRimanente.indexOf('.', limite);
             if (puntoFinale === -1 || testoRimanente.length <= limite) {
@@ -187,7 +180,6 @@ async function initArticle() {
         }
 
     } else { 
-        // Caso standard: testo di qualsiasi lunghezza ma ZERO immagini
         let articleSection = document.createElement("div");
         articleSection.textContent = testoCompleto; 
         articleContainer.appendChild(articleSection);
