@@ -886,16 +886,20 @@ width:100%;
 .section.contatti {
     display: grid;
     grid-template-columns: 50% 50%;
-    gap: 30px;
     justify-content: space-between;
     padding: 30px;
+    padding-top: 0px;
     background-color: #FFFFFF;
     border-radius: 15px;
+}
+.section.contatti div:nth-child(1) {
+    display: grid;
+    grid-template-columns: 100%;
 }
 .form {
     display: flex;
     flex-direction: column;
-    gap: 50px;
+    gap: 30px;
 }
 .form label>div {
     font-family: "Inter", sans-serif;
@@ -928,6 +932,7 @@ width:100%;
 }
 .form button {
     width: 150px;
+    height: 60px;
     color: #FFFFFF;
     background-color: #0C6DFF;
     background-image: linear-gradient(to right, #0d56c4, #0d56c4);
@@ -938,57 +943,33 @@ width:100%;
     border: none;
     border-radius: 10px;
     cursor: pointer;
+    align-items: center;
 }
 .form button:hover {
     color: rgb(240, 240, 240);
     background-size: 100% 100%;
     transition: background-size .7s ease;
 }
-.section.contatti div:nth-child(1)>div:nth-child(2)>form>div:nth-child(3) {
+.section.contatti div:nth-child(2) {
     display: grid;
+    padding-left: 30px;
+    padding-top: 30px;
+}
+.section.contatti div:nth-child(2) img {
     width: 100%;
-    grid-template-columns: auto auto;
-}
-.section.contatti div:nth-child(1)>div:nth-child(2)>form>div:nth-child(3)>div:nth-child(2) {
-    display: grid;
-    width: 100%;
-    grid-template-columns: auto auto auto auto;
-}
-.section.contatti div:nth-child(1)>div:nth-child(2)>form>div:nth-child(3)>div:nth-child(2) i {
-    font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
-    font-size: 50px;
-    color: #1E2458;
-    border: 5px solid;
-    border-color: transparent;
-    text-align: center;
-    transition: 0.2s ease;
-    cursor: pointer;
-}
-.section.contatti div:nth-child(1)>div:nth-child(4) i:hover {
-    color: #FBCB4A;
-    border: 5px solid;
-    border-color: #FBCB4A;
-    border-radius: 20px;
-    transition: 0.2s ease;
-    cursor: pointer;
-}
-.section.contatti div:nth-child(2)>img {
-    width: 100%;
-    height: auto;
     object-fit: contain;
     border-radius: 20px;
 }
 footer {
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: auto auto auto;
     background-color: #001391;
     color: #1F92BC;
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
     padding-left: 30px;
     padding-right: 30px;
-    padding-top: 15px;
+    padding-top: 30px;
     padding-bottom: 30px;
     border-radius: 15px;
     justify-content: space-between;
@@ -1000,19 +981,46 @@ footer div:nth-child(1) {
     grid-template-columns: auto;
     gap: 10px;
 }
-footer h1 {
-    color: #FFFFFF;
-}
-footer p {
-    color: #53A9EF;
-    font-size: 1rem;
-}
 footer a {
     text-decoration: none;
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
     color: white;
     font-weight: 300;
+}
+.icons {
+    display: grid;
+    width: 100%;
+    grid-template-columns: auto auto auto auto;
+    align-items: center;
+    justify-content: space-between;
+}
+.icons i {
+    width: fit-content;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 30px;
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+.icons i:hover {
+    border: 1px solid #FFFFFF;
+    transition: 0.3s ease;
+}
+.icons2 {
+    font-size: 25px;
+    color: #252B5C;
+    padding: 10px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+.icons2:hover {
+    color: #51A6ED;
+    transition: 0.3s ease;
 }
 .logo.logo2 {
     color: #FFFFFF !important;
