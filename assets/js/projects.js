@@ -2,26 +2,27 @@ function createArticleCard(track) {
 
     let article_cards = document.getElementById("article_cards");
     let card = document.createElement("a");
-    card.className = "article_card";
+    card.className = "article_card_preview slide-item";
     card.setAttribute("data-track-id", track.id);
     card.setAttribute("href", "article.html?" + track.title);
     card.setAttribute("onclick", "setTrackID(" + track.id + ")");
 
     card.innerHTML = `
         <div class="cover">
-            <img src="${track.image ? track.image : 'assets/images/video_cover.jpg'}" alt="${track.title}" class="article_card_image">
+            <img src="${track.preview ? track.preview : 'assets/images/video_cover.jpg'}" alt="${track.title}" class="article_card_image_preview">
         </div>
         <div class="article_card_info">
         <div class="article_card_title">${track.title}</div>
-        <div class="article_card_author">di ${track.author}</div>
     `;
 
     article_cards.appendChild(card);
 }
 
-function renderArticleCards() {
-    trackList.forEach((track) => {
-        if (track.genre == localStorage.getItem("selectedCategory")) {
+function renderArticleCards(list) {
+    createArticlesGallery(list);
+
+    list.forEach((track) => {
+        if (track.category == localStorage.getItem("selectedCategory")) {
             createArticleCard(track);
         }
     })
@@ -33,7 +34,7 @@ function setTrackID(element) {
 
 async function initList() {
     await loadTrackList();
-    renderArticleCards();
+    renderArticleCards(trackList);
 }
 
 window.addEventListener("DOMContentLoaded", initList);

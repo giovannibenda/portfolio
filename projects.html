@@ -8,25 +8,24 @@ backlink: progetti
 <section class="binary-signal-strip">
     <div class="binary-stream">
       <div class="binary-signal-head">
-        <span class="binary-label">Web development / Binary stream</span>
+        <span id="projects_binary" class="binary-label"></span>
         <span class="binary-status">loading</span>
       </div>
       <div class="binary-numbers" aria-label="Binary data stream"></div>
     </div>
 </section>
 
-<div id="repository" class="section hero">
-    <div id="article_cards" class="article_cards"></div>
-    <div>
-      <div class="category">Lavori</div>
-      <div class="title">Web development</div>
-      <div class="description">Siti, applicazioni web e progetti frontend/backend.</div>
+<div id="projects_container" class="section hero">
+  <div id="preview-container"></div>
+  <div>
+    <div class="category">Lavori</div>
+    <div id="projects_title" class="title"></div>
+    <div id="projects_description" class="description"></div>
   </div>
 </div>
-<script>
-    localStorage.setItem('selectedCategory', 'web-development');
-</script>
+<script src="assets/js/category.js"></script>
 <script src="assets/js/binary.js"></script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/list.js"></script>
+<script src="assets/js/scrollslider.js"></script>
+<script src="assets/js/projects.js"></script>
 {% include footer.html %}

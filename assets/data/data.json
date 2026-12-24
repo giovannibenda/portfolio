@@ -1,0 +1,98 @@
+[
+  {
+    "id": 0,
+    "category": "web-development",
+    "language": "HTML / JS",
+    "preview": "assets/images/video_cover.jpg",
+    "title": "biografia",
+    "description": "Sito enciclopedico / progetto web",
+    "article": "",
+    "repository": "https://github.com/pasqualeedgardogiuseppedascola/biografia",
+    "graphic": ["assets/images/video_cover.jpg"],
+    "video": "assets/video/live_electronics.mp4"
+  },
+  {
+    "id": 1,
+    "category": "computer-music",
+    "language": "HTML / JS",
+    "preview": "assets/images/video_cover.jpg",
+    "title": "biografia",
+    "description": "Sito enciclopedico / progetto web",
+    "article": "",
+    "repository": "https://github.com/pasqualeedgardogiuseppedascola/biografia",
+    "graphic": ["assets/images/video_cover.jpg"],
+    "video": "assets/video/live_electronics.mp4"
+  },
+  {
+    "id": 2,
+    "category": "web-development",
+    "language": "HTML / JS",
+    "preview": "assets/images/video_cover.jpg",
+    "title": "biografia",
+    "description": "Sito enciclopedico / progetto web",
+    "article": "",
+    "repository": "https://github.com/pasqualeedgardogiuseppedascola/biografia",
+    "graphic": ["assets/images/video_cover.jpg"],
+    "video": "assets/video/live_electronics.mp4"
+  },
+  {
+    "id": 3,
+    "category": "web-development",
+    "language": "HTML / JS",
+    "preview": "assets/images/video_cover.jpg",
+    "title": "biografia",
+    "description": "Sito enciclopedico / progetto web",
+    "article": "",
+    "repository": "https://github.com/pasqualeedgardogiuseppedascola/biografia",
+    "graphic": ["assets/images/video_cover.jpg"],
+    "video": "assets/video/live_electronics.mp4"
+  },
+  {
+    "id": 4,
+    "category": "web-development",
+    "language": "HTML / JS",
+    "preview": "assets/images/video_cover.jpg",
+    "title": "biografia",
+    "description": "Sito enciclopedico / progetto web",
+    "article": "",
+    "repository": "https://github.com/pasqualeedgardogiuseppedascola/biografia",
+    "graphic": ["assets/images/video_cover.jpg"],
+    "video": "assets/video/live_electronics.mp4"
+  },
+  {
+    "id": 5,
+    "category": "web-development",
+    "language": "HTML / JS",
+    "preview": "assets/images/video_cover.jpg",
+    "title": "biografia",
+    "description": "Sito enciclopedico / progetto web",
+    "article": "",
+    "repository": "https://github.com/pasqualeedgardogiuseppedascola/biografia",
+    "graphic": ["assets/images/video_cover.jpg"],
+    "video": "assets/video/live_electronics.mp4"
+  },
+  {
+    "id": 6,
+    "category": "web-development",
+    "language": "HTML / JS",
+    "preview": "assets/images/video_cover.jpg",
+    "title": "biografia",
+    "description": "Sito enciclopedico / progetto web",
+    "article": "",
+    "repository": "https://github.com/pasqualeedgardogiuseppedascola/biografia",
+    "graphic": ["assets/images/video_cover.jpg"],
+    "video": "assets/video/live_electronics.mp4"
+  },
+  {
+    "id": 7,
+    "category": "web-development",
+    "language": "HTML / JS",
+    "preview": "assets/images/video_cover.jpg",
+    "title": "biografia",
+    "description": "Sito enciclopedico / progetto web",
+    "article": "",
+    "repository": "https://github.com/pasqualeedgardogiuseppedascola/biografia",
+    "graphic": ["assets/images/video_cover.jpg"],
+    "video": "assets/video/live_electronics.mp4"
+  }
+]
