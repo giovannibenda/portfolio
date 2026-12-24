@@ -23,7 +23,7 @@ function createArticlesGallery (list) {
         `;
     } else {
         previewContainer.innerHTML = `
-            <div id="article_cards" class="slider-track"></div>
+            <div id="article_cards" class="slider-track" style="justify-content: center;"></div>
         `
     }
 }

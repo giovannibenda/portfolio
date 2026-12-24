@@ -35,6 +35,7 @@ function setTrackID(element) {
 async function initList() {
     await loadTrackList();
     renderArticleCards(trackList);
+    createInfo();
 }
 
 window.addEventListener("DOMContentLoaded", initList);

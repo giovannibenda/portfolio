@@ -103,7 +103,7 @@ function setupPlayer() {
 
 function createVideo() {
     trackIndex = localStorage.getItem("trackIndex") || 0;
-    trackPath = trackList[trackIndex].path;
+    trackPath = trackList[trackIndex].video;
     track = trackList[trackIndex];
     const container = document.getElementById("video_container");
     

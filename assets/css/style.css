@@ -1032,11 +1032,17 @@ footer a {
     color: #252B5C; 
     background-color: #FFFFFF;
 }
-.slider-wrapper {
+#preview-container {
     position: relative;
-    max-width: 600px; 
-    margin: 0 auto;
     display: flex;
+    align-items: center;
+}
+.slider-wrapper {
+    position: absolute;
+    max-width: fit-content; 
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto auto auto;
     align-items: center;
 }
 .slider-track {

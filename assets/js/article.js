@@ -4,19 +4,15 @@ function createArticle (track) {
         <div class="article_grid">
             <div class="video_card_preview" onclick="openPlayer()">
                 <div class="video_card_overlay">
-                    <img src="${track.image ? track.image : 'assets/default-thumbnail.jpg'}" alt="${track.title}" class="video_thumbnail">
+                    <img src="${track.preview ? track.preview : 'assets/default-thumbnail.jpg'}" alt="${track.title}" class="video_thumbnail">
                     <div class="play_button"></div> 
                 </div>
             </div>
             <div class="video_card_info">
-                <div class="category"></div>
-                <script>
-                    let category = localStorage.getItem("selectedCategory");
-                    let categoryTitle = document.getElementById("category");
-                    categoryTitle.innerHTML = "Lavori / " + category.charAt(0).toUpperCase() + category.slice(1) + " / " + track.title;
-                </script>
+                <div class="category">Lavori</div>
+                <div id="projects_title" class="title"></div>
                 <div class="title">${track.title}</div>
-                <div class="description">di ${track.author}</div>
+                <div class="description">${track.description}</div>
             </div>
         </div>
         <div id="video_card_description" class="description"></div>
@@ -76,12 +72,13 @@ async function initArticle() {
     let track = trackList[trackIndex]; 
 
     createArticle(track); 
+    createInfo();
 
     let articleContainer = document.getElementById("video_card_description"); 
     if (!articleContainer) return;
 
     const limite = 500; 
-    const testoCompleto = track.description || ''; 
+    const testoCompleto = track.article || ''; 
     const haImmagini = track.graphic && track.graphic.length > 0;
     
     if (haImmagini) { 
