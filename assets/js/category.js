@@ -1,6 +1,5 @@
 function createInfo () {
     let projectsBinary = document.getElementById("projects_binary");
-    let projectsTitle = document.getElementById("projects_title");
     let projectsDescription = document.getElementById("projects_description");
     let category = localStorage.getItem("selectedCategory");
 
@@ -10,8 +9,6 @@ function createInfo () {
         const formattedCategory = dashesToSpace.charAt(0).toUpperCase() + dashesToSpace.slice(1);
 
         projectsBinary.innerHTML = formattedCategory + " / Binary stream";
-
-        projectsTitle.innerHTML = formattedCategory;
 
         if (projectsDescription && category == "web-development") {
             projectsDescription.innerHTML = "Siti, applicazioni web e progetti frontend/backend."

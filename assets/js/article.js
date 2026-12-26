@@ -10,7 +10,6 @@ function createArticle (track) {
             </div>
             <div class="video_card_info">
                 <div class="category">Lavori</div>
-                <div id="projects_title" class="title"></div>
                 <div class="title">${track.title}</div>
                 <div class="description">${track.description}</div>
             </div>
@@ -66,119 +65,118 @@ function createArticle (track) {
     
 }
 
+function caricaImmagine(src) {
+    return new Promise((resolve) => {
+        const img = new Image();
+        img.src = src;
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(img);
+    });
+}
+
+function estraiBloccoFisso(testo, limite) {
+    if (testo.length <= limite) return { estratto: testo, rimanente: '' };
+    let punto = testo.indexOf('.', limite);
+    punto = (punto === -1) ? testo.length : punto + 1;
+    return {
+        estratto: testo.substring(0, punto).trim(),
+        rimanente: testo.substring(punto).trim()
+    };
+}
+
 async function initArticle() { 
     await loadTrackList(); 
     let trackIndex = localStorage.getItem("trackIndex") || 0; 
     let track = trackList[trackIndex]; 
 
     createArticle(track); 
-    createInfo();
 
     let articleContainer = document.getElementById("video_card_description"); 
     if (!articleContainer) return;
 
-    const limite = 500; 
-    const testoCompleto = track.article || ''; 
+    const limiteFisso = 700; 
+    let testoRimanente = (track.article || '').trim(); 
     const haImmagini = track.graphic && track.graphic.length > 0;
     
     if (haImmagini) { 
-        
-        let indicePunto = testoCompleto.indexOf('.', limite);
-        if (indicePunto === -1 || testoCompleto.length <= limite) {
-            indicePunto = testoCompleto.length; 
-        } else {
-            indicePunto = indicePunto + 1; 
-        }
-        
-        let primoParagrafo = testoCompleto.substring(0, indicePunto).trim(); 
-        if (primoParagrafo.length > 0) {
+        let primoBlocco = estraiBloccoFisso(testoRimanente, limiteFisso);
+        if (primoBlocco.estratto.length > 0) {
             let articleSection1 = document.createElement("div");
-            articleSection1.textContent = primoParagrafo;
+            articleSection1.className = "article_text_block";
+            articleSection1.innerHTML = primoBlocco.estratto;
             articleContainer.appendChild(articleSection1);
+            testoRimanente = primoBlocco.rimanente;
         }
-
-        let testoRimanente = testoCompleto.substring(indicePunto).trim();
 
         for (let i = 0; i < track.graphic.length; i++) { 
-            
             let articleSubContainer = document.createElement("div");
+            let imgSubContainer = document.createElement("div");
             articleSubContainer.className = "graphic_container";
             
-            let articleGraphic = document.createElement("img"); 
-            articleGraphic.setAttribute("src", track.graphic[i]);
+            let articleGraphic = await caricaImmagine(track.graphic[i]);
+            imgSubContainer.appendChild(articleGraphic);
 
-            let testoParagrafo = '';
-
-            if (testoRimanente.length > 0) {
-                let prossimoPunto = testoRimanente.indexOf('.', limite);
-                if (prossimoPunto === -1 || testoRimanente.length <= limite) {
-                    prossimoPunto = testoRimanente.length;
-                } else {
-                    prossimoPunto = prossimoPunto + 1; 
-                }
-
-                testoParagrafo = testoRimanente.substring(0, prossimoPunto).trim();
-                testoRimanente = testoRimanente.substring(prossimoPunto).trim();
-            }
-
-            let nuovaSezione = null;
-            if (testoParagrafo.length > 0) {
-                nuovaSezione = document.createElement("div"); 
-                nuovaSezione.textContent = testoParagrafo; 
-            }
+            let nuovaSezione = document.createElement("div");
+            nuovaSezione.className = "graphic_text";
 
             if (i % 2 === 0) {
-                if (nuovaSezione) articleSubContainer.appendChild(nuovaSezione);
-                articleSubContainer.appendChild(articleGraphic); 
+                articleSubContainer.appendChild(nuovaSezione);
+                articleSubContainer.appendChild(imgSubContainer); 
             } else {
-                articleSubContainer.appendChild(articleGraphic);
-                if (nuovaSezione) articleSubContainer.appendChild(nuovaSezione);
+                articleSubContainer.appendChild(imgSubContainer);
+                articleSubContainer.appendChild(nuovaSezione);
             }
-            
             articleContainer.appendChild(articleSubContainer);
 
             if (testoRimanente.length > 0) {
-                let puntoSeparatore = testoRimanente.indexOf('.', limite);
-                if (puntoSeparatore === -1 || testoRimanente.length <= limite) {
-                    puntoSeparatore = testoRimanente.length;
-                } else {
-                    puntoSeparatore = puntoSeparatore + 1;
+                const altezzaMax = imgSubContainer.offsetHeight;
+                
+                let frasi = testoRimanente.match(/[^.!?]+[.!?]+|\s*[^.!?]+$/g) || [];
+                let testoAccettato = "";
+                let frasiUsate = 0;
+
+                for (let j = 0; j < frasi.length; j++) {
+                    let testoProva = testoAccettato + frasi[j];
+                    nuovaSezione.innerHTML = testoProva.trim();
+
+                    if (nuovaSezione.offsetHeight > altezzaMax && j > 0) {
+                        nuovaSezione.innerHTML = testoAccettato.trim(); // Ripristina l'ultimo stato valido
+                        break;
+                    }
+                    
+                    testoAccettato = testoProva;
+                    frasiUsate++;
                 }
 
-                let testoSeparatore = testoRimanente.substring(0, puntoSeparatore).trim();
-                testoRimanente = testoRimanente.substring(puntoSeparatore).trim();
+                testoRimanente = frasi.slice(frasiUsate).join('').trim();
+            }
 
-                if (testoSeparatore.length > 0) {
+            if (testoRimanente.length > 0) {
+                let bloccoSep = estraiBloccoFisso(testoRimanente, limiteFisso);
+                if (bloccoSep.estratto.length > 0) {
                     let sezioneSeparata = document.createElement("div");
                     sezioneSeparata.className = "article_text_block"; 
-                    sezioneSeparata.textContent = testoSeparatore;
+                    sezioneSeparata.innerHTML = bloccoSep.estratto;
                     articleContainer.appendChild(sezioneSeparata);
+                    testoRimanente = bloccoSep.rimanente;
                 }
             }
         } 
 
         while (testoRimanente.length > 0) {
-            let puntoFinale = testoRimanente.indexOf('.', limite);
-            if (puntoFinale === -1 || testoRimanente.length <= limite) {
-                puntoFinale = testoRimanente.length;
-            } else {
-                puntoFinale = puntoFinale + 1; 
-            }
-
-            let paragrafoExtra = testoRimanente.substring(0, puntoFinale).trim();
-            testoRimanente = testoRimanente.substring(puntoFinale).trim();
-
-            if (paragrafoExtra.length > 0) {
+            let bloccoFinale = estraiBloccoFisso(testoRimanente, limiteFisso);
+            if (bloccoFinale.estratto.length > 0) {
                 let sezioneFinale = document.createElement("div");
                 sezioneFinale.className = "article_text_block";
-                sezioneFinale.textContent = paragrafoExtra;
+                sezioneFinale.innerHTML = bloccoFinale.estratto;
                 articleContainer.appendChild(sezioneFinale);
+                testoRimanente = bloccoFinale.rimanente;
             }
         }
 
     } else { 
         let articleSection = document.createElement("div");
-        articleSection.textContent = testoCompleto; 
+        articleSection.innerHTML = testoRimanente; 
         articleContainer.appendChild(articleSection);
     } 
 }
