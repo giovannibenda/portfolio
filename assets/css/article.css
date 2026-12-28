@@ -1,3 +1,10 @@
+.article {
+    margin-top: 100px;
+    border-radius: 15px;
+    color: #252B5C; 
+    background-color: transparent;
+    padding: 0px;
+}
 .article_grid {
     display: grid;
     grid-template-columns: 50% 50%;
@@ -165,5 +172,10 @@
     .graphic_container {
         grid-template-columns: 1fr;
         gap: 25px;
+    }
+}
+@media (max-width: 480px) {
+    .video_card_description {
+        font-size: 1rem;
     }
 }

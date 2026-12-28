@@ -336,13 +336,6 @@
 
 /* MOBILE */
 @media (max-width: 1010px) and (orientation: landscape) {
-    .hero {
-        grid-template-columns: 1fr 1fr;
-        margin-top: 70px;
-    }
-    .section.contatti {
-        grid-template-columns: 1fr 1fr;
-    }
     .video_player_card {
         width: min(420px, 92vw);
     }
@@ -410,5 +403,8 @@
     }
     .video_title {
         font-size: 20px;
+    }
+    .autoplay_speed_container {
+        width: 140px;
     }
 }

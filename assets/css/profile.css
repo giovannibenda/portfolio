@@ -20,6 +20,10 @@
     display: flex;
     flex-direction: row;
 }
+.profile .buttons {
+    display: flex;
+    margin-top: 20px;
+}
 .profile img {
     width: 100%;
     height: auto;
@@ -27,4 +31,25 @@
     object-fit: cover;
     border-radius: 10px;
     padding-right: 20px;
+}
+@media (max-width: 900px) {
+    .profile {
+        grid-template-columns: 100%;
+        gap: 30px;
+        padding: 30px;
+    }
+    .profile .buttons {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 100%;
+        gap: 20px;
+        grid-template-rows: auto auto;
+        text-align: center;
+    }
+    .profile a {
+        width: 100%;
+    }
+    .profile img {
+        padding: 0px;
+    }
 }

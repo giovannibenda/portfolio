@@ -17,7 +17,7 @@ function createArticlesGallery (list) {
         `
     } else if (lengthCategory === 2) {
         previewContainer.innerHTML = `
-            <div class="slider-wrapper">
+            <div class="wrapper">
                 <div id="article_cards" class="slider-track"></div>
             </div>
         `;

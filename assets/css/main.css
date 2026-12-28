@@ -40,7 +40,6 @@ header, .binary-signal-strip, .hero, .section {
 }
 .logo div {
     width: fit-content;
-    background-color: white;
 }
 .category, .category2 {
     width: fit-content;
@@ -260,20 +259,11 @@ footer a {
         gap: 8px;
         padding: 5px 10px;
     }
+    .icons {
+        justify-content: center;
+    }
 }
 @media (max-width: 480px) {
-    .logo {
-        font-size: 1.5rem;
-        letter-spacing: .25em;
-    }
-    .hero {
-        padding: 20px 15px;
-        margin-top: 85px;
-    }
-    .hero .button {
-        font-size: .9rem;
-        padding: 8px;
-    }
     .section {
         padding: 20px 15px;
     }
@@ -284,12 +274,6 @@ footer a {
     .description.description1,
     .description.description2 {
         padding-left: 12px;
-    }
-    .video_card_description {
-        font-size: 1rem;
-    }
-    .autoplay_speed_container {
-        width: 140px;
     }
     footer p, footer a {
         font-size: .85rem;

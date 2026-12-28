@@ -88,12 +88,17 @@
 }
 @media (max-width: 900px) {
     .section.contatti {
-        grid-template-columns: 1fr;
-        padding-left: 20px;
-        padding-right: 10px;
-        gap: 30px;
+        width: 100%;
+        grid-template-columns: 100%;
+        padding-left: 30px;
+        padding-right: 30px;
+        gap: 40px;
+    }
+    .section.contatti div:nth-child(1) div {
+        width: 100%;
     }
     .section.contatti div:nth-child(1)>div:nth-child(2) {
+        width: 100%;
         display: grid;
         grid-template-columns: auto;
     }
@@ -105,28 +110,17 @@
         padding-bottom: 70px;
     }
     .form label {
-        width: 90%;
+        width: 100%;
     }
     .form button {
+        width: 100%;
         padding-right: 20px;
     }
+    .form input {
+        width: 100%;
+    }
     .section.contatti div:nth-child(2) {
-        width: 100%;
-        display: grid;
-        grid-template-columns: auto auto;
-    }
-    .section.contatti div:nth-child(2)>div:nth-child(1) {
-        max-width: 100px;
-    }
-    .section.contatti div:nth-child(2)>div:nth-child(2) {
-        width: 100%;
-        grid-template-columns: repeat(4, auto);
-        justify-content: space-between;
-        align-items: center;
-        gap: 5px;
-    }
-    .section.contatti div:nth-child(2)>div:nth-child(2) i {
-        font-size: 36px;
+        padding: 0px;
     }
 }
 @media (max-width: 480px) {

@@ -15,12 +15,12 @@
 /* CAROUSEL */
 .repositories-section {
     width:100%;
-    padding: 30px;
+    padding: 15px;
 }
 .repo-carousel {
     position: relative;
     width:100%;
-    min-height: 380px;
+    height: 390px;
     border:0;
     box-sizing:border-box;
 }
@@ -29,7 +29,7 @@
     overflow:hidden;
 }
 .repo-track{
-width:100%;
+    width:100%;
 }
 .repo-page {
     width:100%;
@@ -207,7 +207,7 @@ width:100%;
     background: #1A1391;
 }
 .repo-dot:hover {
-    background: #85C8FF;
+    background: #1A1391;
 }
 /* COUNTER */
 .repo-counter {
@@ -229,43 +229,26 @@ width:100%;
         padding: 30px 20px;
     }
     .repo-carousel {
-        min-height: 690px;
+        min-height: fit-content;
     }
 }
 @media(max-width:720px) {
+    .repo-carousel {
+        height: 530px;
+    }
     .repo-row {
-        grid-template-columns:
-        38px
-        minmax(0,1fr)
-        auto;
-        gap:9px 12px;
-        padding:14px 12px;
-    }
-    .repo-index{
-        grid-column:1;
-        grid-row:1 / span 2;
-    }
-    .repo-name{
-        grid-column:2;
-        grid-row:1;
-    }
-    .repo-language{
-        grid-column:3;
-        grid-row:1;
+        grid-template-columns: 150px minmax(0,1fr) auto;
+        gap: 9px 12px;
+        padding: 14px 12px;
     }
     .repo-description{
-        grid-column:2 / 4;
-        grid-row:2;
-
-        margin-left:0;
-
-        white-space:normal;
-    }
-    .repo-arrow{
-        display:none;
+        grid-column: 2/4;
+        grid-row: 2;
+        margin-left: 0;
+        white-space: normal;
     }
     .repo-carousel-controls{
         grid-template-columns: 40px 1fr 40px;
-        padding:15px 12px;
+        padding: 15px 12px;
     }
 }

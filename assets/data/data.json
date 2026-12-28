@@ -25,10 +25,10 @@
   },
   {
     "id": 2,
-    "category": "web-development",
+    "category": "computer-music",
     "language": "HTML / JS",
     "preview": "assets/images/video_cover.jpg",
-    "title": "biografia",
+    "title": "Progetto 2",
     "description": "Sito enciclopedico / progetto web",
     "article": "",
     "repository": "https://github.com/pasqualeedgardogiuseppedascola/biografia",

@@ -65,11 +65,8 @@
 /* MOBILE */
 @media (max-width: 900px) {
     .cards {
-        grid-template-columns: 1fr;
-        gap: 25px;
+        grid-template-columns: 100%;
+        gap: 30px;
     }
-    .card {
-        padding: 20px;
-        border-radius: 8%;
-    }
+
 }
