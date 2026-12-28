@@ -99,25 +99,26 @@ li:hover ul {
     }
     #menu {
         position: fixed;
-        top: 30px;
-        right: -100%;
+        top: -110%;
+        left: 0;
         height: 100vh;
-        width: 75%;
-        max-width: 300px;
-        background-color: #1F92BC;
+        width: 100vw;
+        background-color: #F7F8F8;
         display: grid;
         grid-template-columns: 1fr;
         grid-template-rows: none;
         align-content: start;
-        gap: 0;
+        gap: 20px;
         padding-top: 0px;
+        padding-left: 30px;
+        padding-right: 40px;
         overflow-y: auto;
         z-index: 4;
-        transition: right 0.3s ease;
-        box-shadow: -5px 0 20px rgba(0,0,0,.3);
+        transition: top 0.5s ease;
     }
     .menu-toggle:checked ~ #menu {
-        right: 0;
+        top: 100px;
+        left: 0;
     }
     #menu li {
         width: 100%;
@@ -126,14 +127,9 @@ li:hover ul {
         display: block;
         width: 100%;
         box-sizing: border-box;
-        color: white;
         padding: 18px 20px;
-        border-radius: 0;
-        border-bottom: 1px solid rgba(255,255,255,.15);
-    }
-    #menu a:hover {
-        background-color: #15C0E4;
-        color: white;
+        border-radius: 15px;
+        background-color: #FFFFFF;
     }
     li ul {
         display: none;
@@ -169,61 +165,6 @@ li:hover ul {
         padding-left: 10px;
         font-weight: 600;
         z-index: 3;
-    }
-    #menu {
-        display: grid;
-        grid-template-columns: auto;
-        grid-template-rows: auto auto auto auto auto;
-        gap: 10px;
-        z-index: 5;
-    }
-    #menu li {
-        list-style-type: none;
-    }
-    #menu a {
-        text-decoration: none;
-        font-family: "Inter", sans-serif;
-        font-optical-sizing: auto;
-        color: #001391;
-        padding: 10px;
-        border-radius: 20px;
-        transition: 0.2s ease;
-    }
-    #menu a:hover {
-        color: #f2f2f2;
-        background-color: #001391;
-        transition: 0.2s ease;
-    }
-    li ul {
-        display: none;
-        position: absolute;
-        top: 50px;
-    }
-    li:hover ul {
-        display: grid;
-        grid-template-columns: auto;
-        grid-template-rows: auto auto auto;
-        gap: 20px;
-        padding: 20px;
-        padding-left: 0;
-        background-color: #001391;
-        border-radius: 5px;
-    }
-    li:hover>a {
-        background-color: #001391;
-        color: white !important;
-    }
-    .submenu li>a {
-        background-color: transparent;
-        color: white !important;
-        margin-top: 10px;
-        transition: 0.5s ease;
-    }
-    .submenu li>a:hover {
-        background-color: white !important;
-        color: #001391 !important;
-        border-radius: 0px !important;
-        transition: 0.5s ease;
     }
 }
 @media (max-width: 520px) {
