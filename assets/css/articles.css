@@ -1,0 +1,126 @@
+.article {
+    margin-top: 100px;
+    border-radius: 15px;
+    color: #252B5C; 
+    background-color: transparent;
+    padding: 0px;
+}
+#preview-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.slider-wrapper {
+    position: absolute;
+    max-width: fit-content; 
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    align-items: center;
+}
+.slider-track {
+    display: flex;
+    gap: 16px; 
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory; 
+    scrollbar-width: none; 
+    width: 100%;
+}
+.slider-track::-webkit-scrollbar {
+display: none;
+}
+.slide-item {
+    flex: 0 0 calc(50% - 8px); 
+    scroll-snap-align: start;
+    background: #f4f4f6;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+.nav-btn {
+    background: #222;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    flex-shrink: 0;
+    z-index: 2;
+}
+.prev { 
+    margin-right: 10px; 
+}
+.next { 
+    margin-left: 10px; 
+}
+.article_cards {
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    gap: 20px;
+    justify-content: space-around;
+}
+.article_card_preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: auto;
+    border: 5px solid transparent;
+    border-radius: 15px;
+    transition: transform .25s ease;
+    transform-origin: center;
+    color: white;
+    cursor: pointer;
+    z-index: 0;
+}
+.article_card_image_preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 0;
+}
+.cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    transition: all 0.3s ease;
+    background-color: transparent;
+}
+.article_card_preview:hover .cover {
+    filter: brightness(0.8);
+}
+.article_card_info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: auto;
+    grid-template-rows: auto auto;
+    gap: 10px;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 1rem;
+    justify-content: left;
+    padding: 20px;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+    .article_cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

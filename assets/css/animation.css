@@ -1,0 +1,80 @@
+.binary-signal-strip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width:100vw;
+    height: 100vh;
+    background:#fff;
+    border:none;
+    overflow:hidden;
+    opacity: 1;
+    z-index: 5;
+}
+.binary-signal-strip.deactive {
+    opacity: 0;
+    z-index: -1;
+    transition: 0.2s ease;
+}
+.binary-stream {
+    position: absolute;
+    top: 25%;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 100px;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: .08em;
+    color: #252B5C;
+    user-select: none;
+    box-sizing: border-box;
+    z-index: 5;
+    white-space: nowrap;            
+    overflow: hidden;               
+    text-align: justify;
+    text-justify: inter-character;  
+}
+.binary-signal-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:7px;
+}
+.binary-label,
+.binary-status {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-size:1.2rem;
+    font-weight:500;
+}
+.binary-status {
+    animation: flashing 1.5s infinite;
+    color:#e85d4b;
+}
+@keyframes flashing {
+    100% {
+        opacity:1;
+    }
+    50% {
+        opacity:0;
+    }
+}
+.binary-label {
+    color:#001391;
+}
+@media(max-width:620px){
+    .binary-signal-strip{
+      padding:9px 10px;
+    }
+    .binary-stream{
+        font-size:1rem;
+        letter-spacing:.055em;
+    }  
+    .binary-label,
+    .binary-status{
+        font-size:1rem;
+    }
+}

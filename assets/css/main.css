@@ -1,0 +1,297 @@
+html {
+    scroll-behavior: smooth;
+}  
+body {
+    padding: 20px;
+    background-color: #F7F8F8;
+}
+header {
+    position: fixed;
+    top: 0;
+    left: 28px;
+    right: 28px;
+    box-sizing: border-box;
+    display:flex;
+    height: 90px;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 15px;
+    box-shadow:
+      0 0 2px #0000000b,
+      0 0 8px #00000016,
+      0 0 20px #0000000e;
+    background-color: #FFFFFF;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    font-weight: 600;
+    z-index: 3;
+}
+header, .binary-signal-strip, .hero, .section {
+    margin-bottom: 30px;
+}
+.logo {
+    font-family: "Michroma", sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #001391;    
+}
+.logo div {
+    width: fit-content;
+    background-color: white;
+}
+.category, .category2 {
+    width: fit-content;
+    height: 30px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight:300;
+    font-style: italic;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 20px;
+    align-items: center;
+}
+.category {
+    color: #2C3261;
+    background-color: #F7F8F8;
+}
+.category2 {
+    color: #F7F7F9;
+    background-color: #070E46;
+
+}
+.title, .title2, .title3 {
+    font-family: "DM Serif Display", serif;
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.2;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+.title {
+    color: #001391;
+}
+.title3 {
+    color: #070E46;
+    text-align: center;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+.description, .description2 {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-size: 1rem;
+    margin-bottom: 50px;
+}
+.description {
+    color: #252B5C;
+}
+.button, .button2, .button3, .button4 {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: 0.95rem;
+    text-decoration: none;
+    padding: 20px;
+    margin-right: 10px;
+    border-radius: 10px;
+}
+.button2 {
+    color: #001391;
+    background-color: #F7F8F8;
+    background-image: linear-gradient(to right, #ffffff, #ffffff);
+    background-size: 0% 100%;
+    background-position: left;
+    background-repeat: no-repeat;
+    transition: background-size .2s ease;
+}
+.button2:hover {
+    color: #070E46;
+    background-size: 100% 100%;
+    transition: background-size .7s ease;
+}
+.title2, .description2 {
+    color: #FFFFFF;
+    text-align: left;
+}
+.button3 {
+    width: fit-content;
+    height: fit-content;
+    color: #11235D;
+    background-color: #85C8FF;
+    background-image: linear-gradient(to right, #53A9EF, #53A9EF);
+    background-size: 0% 100%;
+    background-position: left;
+    background-repeat: no-repeat;
+    transition: background-size .2s ease;
+}
+.button3:hover {
+    color: #0B154E;
+    background-size: 100% 100%;
+    transition: background-size .7s ease;
+}
+.button4 {
+    width: fit-content;
+    height: fit-content;
+    color: #85C8FF;
+    background-color: #070E46;
+    background-image: linear-gradient(to right, #001391, #001391);
+    background-size: 0% 100%;
+    background-position: left;
+    background-repeat: no-repeat;
+    transition: background-size .2s ease;
+}
+.button4:hover {
+    color: #53A9EF;
+    background-size: 100% 100%;
+    transition: background-size .7s ease;
+}
+footer {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    background-color: #001391;
+    color: #1F92BC;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    border-radius: 15px;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 400;
+}
+footer div:nth-child(1) {
+    display: grid;
+    grid-template-columns: auto;
+    gap: 10px;
+}
+footer a {
+    text-decoration: none;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    color: white;
+    font-weight: 300;
+}
+.icons {
+    display: grid;
+    width: 100%;
+    grid-template-columns: auto auto auto auto;
+    align-items: center;
+    justify-content: space-between;
+}
+.icons i {
+    width: fit-content;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 30px;
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+.icons i:hover {
+    border: 1px solid #FFFFFF;
+    transition: 0.3s ease;
+}
+.icons2 {
+    font-size: 25px;
+    color: #252B5C;
+    padding: 10px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+.icons2:hover {
+    color: #51A6ED;
+    transition: 0.3s ease;
+}
+.logo.logo2 {
+    color: #FFFFFF !important;
+}
+
+/* MOBILE */
+@media (max-width: 1024px) {
+    .section {
+        grid-template-columns: 1fr;
+        padding: 40px 30px;
+        gap: 30px;
+    }
+    .cards.selezione {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+*, *::before, *::after { box-sizing: border-box; }
+@media (max-width: 900px) {
+    header {
+        position: fixed;
+        top:0;
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding-right: 15px;
+        z-index:3;
+    }
+    body {
+        overflow-x: hidden;
+    }
+    .section {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+        gap: 25px;
+    }
+    .description.description1,
+    .description.description2 {
+        margin-left: 0;
+        padding-left: 15px;
+        padding-top: 25px;
+    }
+    footer {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 8px;
+        padding: 5px 10px;
+    }
+}
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.5rem;
+        letter-spacing: .25em;
+    }
+    .hero {
+        padding: 20px 15px;
+        margin-top: 85px;
+    }
+    .hero .button {
+        font-size: .9rem;
+        padding: 8px;
+    }
+    .section {
+        padding: 20px 15px;
+    }
+    .description {
+        font-size: 1rem;
+        padding-left: 12px;
+    }
+    .description.description1,
+    .description.description2 {
+        padding-left: 12px;
+    }
+    .video_card_description {
+        font-size: 1rem;
+    }
+    .autoplay_speed_container {
+        width: 140px;
+    }
+    footer p, footer a {
+        font-size: .85rem;
+    }
+}
