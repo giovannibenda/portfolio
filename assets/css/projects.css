@@ -64,9 +64,18 @@
 
 /* MOBILE */
 @media (max-width: 900px) {
+    .section.progetti {
+        padding: 0px;
+        margin: 0px;
+        gap: 0px;
+    }
     .cards {
         grid-template-columns: 100%;
         gap: 30px;
     }
-
+}
+@media (max-width: 720px) {
+    .card {
+        padding: 20px;
+    }
 }

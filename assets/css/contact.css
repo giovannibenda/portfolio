@@ -86,13 +86,14 @@
         padding: 40px 30px;
     }
 }
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
     .section.contatti {
         width: 100%;
         grid-template-columns: 100%;
-        padding-left: 30px;
-        padding-right: 30px;
         gap: 40px;
+        padding: 20px;
+        padding-top: 0px; 
+        margin-top: 30px;
     }
     .section.contatti div:nth-child(1) div {
         width: 100%;

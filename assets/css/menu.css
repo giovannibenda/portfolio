@@ -1,3 +1,7 @@
+nav {
+    position: relative;
+    top: -10px;
+}
 #menu {
     position: relative;
     display: flex;
@@ -48,35 +52,51 @@ li:hover ul {
     display: none;
 }
 .hamburger-label {
-    display: none;
-    cursor: pointer;
-    width: 32px;
-    height: 24px;
     position: relative;
+    margin-top: 20px;
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
     z-index: 6;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    left: 7px;
 }
 .hamburger-label span {
     display: block;
     position: absolute;
-    left: 0;
-    height: 3px;
-    width: 100%;
+    left: 12.5px;
+    height: 2px;
+    width: 25px;
     background: #1A1391;
     border-radius: 3px;
     transition: 0.25s ease-in-out;
 }
-.hamburger-label span:nth-child(1) { top: 0; }
-.hamburger-label span:nth-child(2) { top: 10px; }
-.hamburger-label span:nth-child(3) { top: 20px; }
+.hamburger-label span:nth-child(1) { 
+    top: 40%; 
+}
+.hamburger-label span:nth-child(2) { 
+    top: 50%; 
+}
+.hamburger-label span:nth-child(3) { 
+    top: 60%; 
+}
+.menu-label {
+    position: absolute;
+    left: 17px;
+    top: 70px;
+    font-size: 0.8rem;
+    color: #001391;
+}
 .menu-toggle:checked ~ .hamburger-label span:nth-child(1) {
-    top: 10px;
+    top: 50%;
     transform: rotate(135deg);
 }
 .menu-toggle:checked ~ .hamburger-label span:nth-child(2) {
     opacity: 0;
 }
 .menu-toggle:checked ~ .hamburger-label span:nth-child(3) {
-    top: 10px;
+    top: 50%;
     transform: rotate(-135deg);
 }
 .menu-toggle:checked ~ .menu-overlay {
@@ -92,7 +112,7 @@ li:hover ul {
     background: rgba(0,0,0,.5);
     z-index: 3;
 }
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
     .hamburger-label {
         display: block;
         margin-right: 15px;
@@ -109,7 +129,7 @@ li:hover ul {
         grid-template-rows: none;
         align-content: start;
         gap: 20px;
-        padding-top: 0px;
+        padding-top: 30px;
         padding-left: 30px;
         padding-right: 40px;
         overflow-y: auto;
@@ -117,7 +137,7 @@ li:hover ul {
         transition: top 0.5s ease;
     }
     .menu-toggle:checked ~ #menu {
-        top: 100px;
+        top: 70px;
         left: 0;
     }
     #menu li {
@@ -131,45 +151,53 @@ li:hover ul {
         border-radius: 15px;
         background-color: #FFFFFF;
     }
-    li ul {
-        display: none;
-        position: static;
-        top: auto;
-    }
-    li:hover ul,
-    li:focus-within ul {
+    li ul.submenu {
         display: grid;
+        position: relative;
         grid-template-columns: 1fr;
-        gap: 0;
-        padding: 0;
-        background-color: #15c0e440;
-        border-radius: 0;
+        gap: 10px;
+        padding: 10px 0 0 28px; 
+        margin-left: 10px;       
+        background-color: transparent;
+        box-shadow: none;
+        top: 0%;
     }
-    .submenu li>a {
-        color: white !important;
-        margin-top: 0;
-        padding-left: 35px;
+    li ul.submenu::before {
+        content: "";
+        position: absolute;
+        left: 10px;
+        top: 20px;
+        bottom: 31px; 
+        width: 1px;
+        background-color: #001391; 
     }
-}
-@media (max-width: 768px) {
-    header {
-        position: fixed;
-        top: 0;
-        left: 20px;
-        right: 20px;
-        display:grid;
-        grid-template-columns: auto auto;
-        align-items: center;
-        background-color: white;
-        padding: 5px;
-        padding-left: 10px;
-        font-weight: 600;
-        z-index: 3;
+    .submenu li {
+        position: relative;
     }
+    .submenu li::before {
+        content: "";
+        position: absolute;
+        left: -18px; 
+        top: 50%;
+        width: 10px;
+        height: 1px;
+        background-color: #001391;
+    }
+    .submenu li > a {
+        background-color: #FFFFFF;
+        color: #001391;
+        padding: 14px 18px;
+        font-size: 0.9rem;
+    } 
 }
 @media (max-width: 520px) {
     .logo {
         font-size: 1.5rem;
         letter-spacing: .25em;
+    }
+}
+@media (hover: hover) {
+    #menu li>:hover .submenu {
+      display: block;
     }
 }

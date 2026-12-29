@@ -35,6 +35,7 @@ header, .binary-signal-strip, .hero, .section {
     font-family: "Michroma", sans-serif;
     font-size: 2rem;
     font-weight: 600;
+    text-shadow: 0.3px 0 0 currentColor, -0.3px 0 0 currentColor;
     text-decoration: none;
     color: #001391;    
 }
@@ -91,6 +92,10 @@ header, .binary-signal-strip, .hero, .section {
 .description {
     color: #252B5C;
 }
+.buttons {
+    display: flex;
+    margin-top: 20px;
+}
 .button, .button2, .button3, .button4 {
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
@@ -100,6 +105,20 @@ header, .binary-signal-strip, .hero, .section {
     padding: 20px;
     margin-right: 10px;
     border-radius: 10px;
+}
+.button {
+    color: #FFFFFF;
+    background-color: #0C6DFF;
+    background-image: linear-gradient(to right, #0d56c4, #0d56c4);
+    background-size: 0% 100%;
+    background-position: left;
+    background-repeat: no-repeat;
+    transition: background-size .2s ease;
+}
+.button:hover {
+    color: rgb(240, 240, 240);
+    background-size: 100% 100%;
+    transition: background-size .7s ease;
 }
 .button2 {
     color: #001391;
@@ -218,33 +237,26 @@ footer a {
 }
 
 /* MOBILE */
-@media (max-width: 1024px) {
-    .section {
-        grid-template-columns: 1fr;
-        padding: 40px 30px;
-        gap: 30px;
-    }
-    .cards.selezione {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px;
-    }
-}
 *, *::before, *::after { box-sizing: border-box; }
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
     header {
-        position: fixed;
-        top:0;
-        grid-template-columns: minmax(0, 1fr) auto;
+        left: 0px;
+        right: 0px;
+        padding-left: 25px;
         padding-right: 15px;
-        z-index:3;
+        width: 100%;
+        background-color: #F7F8F8;
+        border: none;
+        border-radius: none;
+        box-shadow: none;
     }
     body {
         overflow-x: hidden;
     }
     .section {
         grid-template-columns: 1fr;
-        padding: 30px 20px;
-        gap: 25px;
+        padding: 20px;
+        gap: 30px;
     }
     .description.description1,
     .description.description2 {
@@ -264,18 +276,20 @@ footer a {
     }
 }
 @media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
     .section {
-        padding: 20px 15px;
+        padding: 20px;
     }
     .description {
         font-size: 1rem;
         padding-left: 12px;
     }
-    .description.description1,
-    .description.description2 {
-        padding-left: 12px;
-    }
     footer p, footer a {
         font-size: .85rem;
+    }
+    .logo.logo2 {
+        font-size: 1.2rem;
     }
 }

@@ -36,7 +36,9 @@
     .profile {
         grid-template-columns: 100%;
         gap: 30px;
-        padding: 30px;
+        padding: 20px;
+        margin: 0px;
+        margin-top: 30px;
     }
     .profile .buttons {
         width: 100%;
