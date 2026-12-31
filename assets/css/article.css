@@ -37,7 +37,7 @@
 }
 .graphic_container div:nth-child(2) {
     position: relative;
-    width: auto;
+    width: 100%;
     padding-right: 30px;
 }
 .graphic_container div:nth-child(2)>img {
@@ -163,8 +163,6 @@
         gap: 30px;
         margin-bottom: 0;
     }
-}
-@media (max-width: 900px) {
     .article_grid {
         grid-template-columns: 1fr;
         gap: 20px;
@@ -172,6 +170,12 @@
     .graphic_container {
         grid-template-columns: 1fr;
         gap: 25px;
+    }
+    .graphic_container div:nth-child(2) {
+        padding: 0px;
+    }
+    footer {
+        margin-top: 50px;
     }
 }
 @media (max-width: 480px) {

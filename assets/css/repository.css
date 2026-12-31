@@ -233,6 +233,9 @@
     .repo-carousel {
         min-height: fit-content;
     }
+    .repositories-section {
+        padding: 0px;
+    }
 }
 
 @media(max-width:720px) {

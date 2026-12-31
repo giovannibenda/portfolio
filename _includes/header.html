@@ -1,5 +1,8 @@
 <header>
-  <a href="index.html" class="logo"><div>GIOVANNI BENDA</div></a>
+  <a href="index.html" class="logo">
+    <div>GIOVANNI BENDA</div>
+    <div class="subtitle">Full stack software engineer & audio developer</div>
+  </a>
 
   <nav>
     <input type="checkbox" id="menu-toggle" class="menu-toggle">
@@ -11,8 +14,8 @@
       <li>
         <a href="index.html#progetti">Progetti</a>
         <ul class="submenu">
-          <li><a href="projects.html" onclick="localStorage.setItem('selectedCategory', 'web-development')">Web Development</a></li>
-          <li><a href="projects.html" onclick="localStorage.setItem('selectedCategory', 'computer-music')">Computer Music</a></li>
+          <li><a href="projects.html" onclick="localStorage.setItem('selectedCategory', 'full-stack')">Web</a></li>
+          <li><a href="projects.html" onclick="localStorage.setItem('selectedCategory', 'audio')">Audio</a></li>
         </ul>
       </li>
       <li><a href="index.html#profilo">Formazione</a></li>
@@ -21,3 +24,17 @@
     </ul>
   </nav>
 </header>
+<script>
+  
+  const header = document.querySelector('header');
+  const scrollThreshold = 50;
+
+  window.addEventListener('scroll', () => {
+      if (window.scrollY > scrollThreshold) {
+          header.classList.add('scrolled');
+      } else {
+          header.classList.remove('scrolled');
+      }
+  }, { passive: true });
+
+</script>

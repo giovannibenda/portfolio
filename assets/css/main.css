@@ -2,14 +2,14 @@ html {
     scroll-behavior: smooth;
 }  
 body {
-    padding: 20px;
+    padding: 15px;
     background-color: #F7F8F8;
 }
 header {
-    position: fixed;
-    top: 0;
-    left: 28px;
-    right: 28px;
+    position: sticky;
+    top: 25px;
+    left: 23px;
+    right: 23px;
     box-sizing: border-box;
     display:flex;
     height: 90px;
@@ -27,6 +27,7 @@ header {
     padding-bottom: 15px;
     font-weight: 600;
     z-index: 3;
+    transition: height 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
 header, .binary-signal-strip, .hero, .section {
     margin-bottom: 30px;
@@ -40,7 +41,13 @@ header, .binary-signal-strip, .hero, .section {
     color: #001391;    
 }
 .logo div {
-    width: fit-content;
+    width: 100%;
+    text-align: left;
+}
+.subtitle {
+    font-size: 0.75rem;
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
 }
 .category, .category2 {
     width: fit-content;
@@ -173,8 +180,9 @@ header, .binary-signal-strip, .hero, .section {
 footer {
     display: grid;
     grid-template-columns: auto auto auto;
+    gap: 25px;
     background-color: #001391;
-    color: #1F92BC;
+    color: #53A9EF;
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
     padding-left: 30px;
@@ -189,37 +197,41 @@ footer {
 footer div:nth-child(1) {
     display: grid;
     grid-template-columns: auto;
-    gap: 10px;
+    gap: 25px;
 }
-footer a {
+footer p {
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+}
+footer div:nth-child(3)>div {
     text-decoration: none;
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
-    color: white;
-    font-weight: 300;
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 100;
 }
 .icons {
     display: grid;
     width: 100%;
     grid-template-columns: auto auto auto auto;
-    align-items: center;
-    justify-content: space-between;
+    gap: 10px;
+    justify-content: center;
 }
 .icons i {
-    width: fit-content;
-    font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
-    font-size: 30px;
-    color: #FFFFFF;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    padding: 10px;
-    transition: 0.3s ease;
+    font-size: 1.1rem;
+    color: #53A9EF;
+    border: 2px solid #53A9EF;
+    border-radius: 50%;
+    padding: 5px;
+    transition: 0.1s;
     cursor: pointer;
+    justify-items: center;
 }
 .icons i:hover {
-    border: 1px solid #FFFFFF;
-    transition: 0.3s ease;
+    color: #1f86da;
+    border: 2px solid #1f86da;
+    transition: 0.1s;
 }
 .icons2 {
     font-size: 25px;
@@ -235,15 +247,40 @@ footer a {
 .logo.logo2 {
     color: #FFFFFF !important;
 }
+#linkButton {
+    display: none;
+    position: fixed;
+    width: 100%;
+    bottom: -10px;
+    left: 0;
+    padding: 18px;
+    padding-bottom: 0px;
+    background-color: #FFFFFF;
+}
+
+@media screen and (min-width: 1025px) {
+    header.scrolled {
+        height: 60px; 
+    }
+    header.scrolled .logo>div:nth-child(1) {
+        font-size: 1.5rem;
+    }
+    header.scrolled .logo>div:nth-child(2) {
+        display: none;
+    }
+}
 
 /* MOBILE */
 *, *::before, *::after { box-sizing: border-box; }
 @media (max-width: 1024px) {
     header {
+        position: fixed;
+        top: 0px;
         left: 0px;
         right: 0px;
         padding-left: 25px;
         padding-right: 15px;
+        margin-bottom: 0px;
         width: 100%;
         background-color: #F7F8F8;
         border: none;
@@ -252,6 +289,7 @@ footer a {
     }
     body {
         overflow-x: hidden;
+        padding: 10px;
     }
     .section {
         grid-template-columns: 1fr;
@@ -261,35 +299,53 @@ footer a {
     .description.description1,
     .description.description2 {
         margin-left: 0;
-        padding-left: 15px;
         padding-top: 25px;
     }
     footer {
-        grid-template-columns: 1fr;
-        justify-items: center;
+        height: 370px;
+        margin-top: 30px !important;
+        grid-template-columns: 100%;
+        grid-template-rows: 150px 60px 50px;
+        gap: 0px;
+        padding-top: 30px;
         text-align: center;
-        gap: 8px;
-        padding: 5px 10px;
     }
-    .icons {
-        justify-content: center;
+    #linkButton {
+        display: grid;
+        grid-template-columns: 100%;
+        position: fixed;
+        width: 100%;
+        bottom: -10px;
+        padding: 25px;
+        padding-top: 15px;
+        padding-bottom: 0px;
+        background-color: #FFFFFF;
+    }
+    #linkButton a {
+        position: relative;
+        width: 100%;
     }
 }
 @media (max-width: 480px) {
     body {
         padding: 10px;
     }
+    .subtitle {
+        font-size: 0.5rem;
+    }
     .section {
         padding: 20px;
     }
     .description {
         font-size: 1rem;
-        padding-left: 12px;
     }
-    footer p, footer a {
-        font-size: .85rem;
+    footer p {
+        font-size: 0.8rem;
+    }
+    .icons i {
+        font-size: 0.9rem;
     }
     .logo.logo2 {
-        font-size: 1.2rem;
+        font-size: 1.6rem;
     }
 }

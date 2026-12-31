@@ -32,7 +32,7 @@
     border-radius: 10px;
     padding-right: 20px;
 }
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
     .profile {
         grid-template-columns: 100%;
         gap: 30px;
@@ -54,4 +54,14 @@
     .profile img {
         padding: 0px;
     }
+    .profile div:nth-child(1) {
+        order: 2;
+    }
+    .profile div:nth-child(2) {
+        order: 1;
+        gap: 0;
+    }
+}
+@media (max-width: 480px) {
+    
 }

@@ -37,17 +37,17 @@ title: Giovanni Benda - Portfolio
             <span class="terminal-prompt">$</span>
             <span class="terminal-command">whoami</span>
           </div>
-          <div class="terminal-output">Web Developer · Audio Programmer</div>
+          <div class="terminal-output">Full stack software engineer · Audio developer</div>
           
           <div class="terminal-line">
             <span class="terminal-prompt">$</span>
-            <span class="terminal-command">web</span>
+            <span class="terminal-command">full stack</span>
           </div>
           <div class="terminal-output">React · Django · SQL · HTML5 · CSS3 · Javascript · Python</div>
           
           <div class="terminal-line">
             <span class="terminal-prompt">$</span>
-            <span class="terminal-command">music</span>
+            <span class="terminal-command">audio</span>
           </div>
           <div class="terminal-output">JUCE · SuperCollider · Csound · Processing · Max/MSP · OpenCV</div>
           
@@ -55,7 +55,7 @@ title: Giovanni Benda - Portfolio
             <span class="terminal-prompt">$</span>
             <span class="terminal-command">status</span>
           </div>
-          <div class="terminal-status">available for creative projects_</div>
+          <div class="terminal-status">available for projects_</div>
         </div>
       </div>
     </div>
@@ -67,7 +67,7 @@ title: Giovanni Benda - Portfolio
   <div class="cards">
     <div class="card">
       <a href="projects.html" onclick="localStorage.setItem('selectedCategory', 'web-development')">
-        <img src="assets/images/web-development.jpg" alt="web development">
+        <img src="assets/images/full-stack.jpg" alt="web development">
         <div>Fintech e applicazioni Django</div>
       </a>
       <div>Web app full-stack con React e Django: <span style="font-weight: 600;">autenticazione, database relazionali, CRUD, API e interfacce responsive.</span></div>
@@ -75,7 +75,7 @@ title: Giovanni Benda - Portfolio
     </div>
     <div class="card">
       <a href="projects.html" onclick="localStorage.setItem('selectedCategory', 'computer-music')">
-        <img src="assets/images/computer-music.jpg" alt="computer music">
+        <img src="assets/images/audio.jpg" alt="computer music">
         <div>Applicazione audio e sistemi interattivi</div>
       </a>
       <div>Applicazioni complete in ambito musicale: <span style="font-weight: 600;">sintesi, elaborazione del segnale, sistemi generativi, computer vision e ambienti audiovisivi interattivi.</span></div>
@@ -152,3 +152,21 @@ title: Giovanni Benda - Portfolio
 <script src="assets/js/binary.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/repository.js"></script>
+<script>
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const menu = document.getElementById('menu');
+    const menuLinks = menu.querySelectorAll('a');
+
+    menuLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+            
+            const toggle = document.querySelector('input[type="checkbox"]');
+            if (toggle) toggle.checked = false;
+
+            document.body.style.overflow = '';
+        });
+    });
+  });
+
+</script>

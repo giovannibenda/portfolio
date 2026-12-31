@@ -10,9 +10,9 @@ function createInfo () {
 
         projectsBinary.innerHTML = formattedCategory + " / Binary stream";
 
-        if (projectsDescription && category == "web-development") {
+        if (projectsDescription && category == "full-stack") {
             projectsDescription.innerHTML = "Siti, applicazioni web e progetti frontend/backend."
-        } else if (projectsDescription && category == "computer-music") {
+        } else if (projectsDescription && category == "audio") {
             projectsDescription.innerHTML = "Sintesi, composizione algoritmica, DSP, live coding e sperimentazione sonora."
         }
     }
